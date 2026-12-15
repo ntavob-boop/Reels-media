@@ -1,0 +1,32 @@
+"""python3 gen/add.py posts.json  — проверяет подписи и ставит готовые видео из v/ в очереди.
+posts.json: [{"name","title","caption","feed":true|false}]  caption = только первая часть, концовка добавляется сама.
+feed true -> лента Instagram, false -> пробные рилз. На YouTube идут все."""
+import json,re,sys,os,datetime
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');os.chdir(R)
+E="Я сама работаю с нейросетями и собрала два материала: «Иди к клиенту» — где искать заказчиков и что им писать, и «Не бойся клиента» — как договориться об условиях, правках и сроках и отвечать на возражения. Подробнее — в шапке профиля 👆"
+Y=E.replace("в шапке профиля 👆","по ссылке в профиле канала 👆\nhttps://taplink.cc/idiklientu")
+BAD=re.compile(r'гайд|бонус|подар|окуп|купи(?!ть корм|ть хлеб)|покупай|скидк(?!у|а|и|е)|деньг|руб|₽|ролик|спокойн|плейбук|шаблон|честно|девочк|гарант|—|–',re.I)
+def load(f): return json.load(open(f)) if os.path.exists(f) else []
+def save(f,q): json.dump(q,open(f,'w'),ensure_ascii=False,indent=1)
+Q,F,YT=load('queue.json'),load('feed_queue.json'),load('youtube_queue.json')
+def add(posts,first=False):
+    names={x['name'] for x in Q+F+YT};titles={x.get('title') for x in YT};q=[];f=[];y=[]
+    for p in posts:
+        n=p['name'];assert n not in names,('имя уже есть',n);assert p['title'] not in titles,('такой заголовок уже был',p['title'])
+        assert os.path.exists(f'v/{n}.mp4'),('нет видео',n);assert len(p['title'])<=100
+        m=BAD.search(p['title']+' '+p['caption']);assert not m,('запрещённое слово',m.group(),n)
+        assert p['caption'].count('AI-креатор')==1,('AI-креатор в подписи должен быть ровно один раз',n)
+        u=f'https://ntavob-boop.github.io/Reels-media/v/{n}.mp4'
+        (f if p.get('feed') else q).append(dict(name=n,url=u,caption=p['caption']+'\n\n'+E,posted=False))
+        y.append(dict(name=n,url=u,title=p['title'],description=p['caption']+'\n\n'+Y,posted=False,new=True));names.add(n)
+    for L,new in ((Q,q),(F,f),(YT,y)):
+        i=next((k for k,x in enumerate(L) if not x['posted']),len(L)) if first else len(L);L[i:i]=new
+def clean():
+    """убирает из v/ видео, которые вышли везде больше 10 дней назад (кроме тех, откуда берём музыку)"""
+    keep=re.compile(r'^(G\d|S[1-5])_');lim=(datetime.datetime.now()-datetime.timedelta(days=10)).isoformat();st={}
+    for x in Q+F+YT: st.setdefault(x['name'],[]).append(x['posted'] and x.get('posted_at','9')<lim)
+    for n,a in st.items():
+        if len(a)>=2 and all(a) and not keep.match(n) and os.path.exists(f'v/{n}.mp4'): os.remove(f'v/{n}.mp4');print('убрано',n)
+if __name__=='__main__':
+    add(json.load(open(sys.argv[1])),'--first' in sys.argv);clean();save('queue.json',Q);save('feed_queue.json',F);save('youtube_queue.json',YT)
+    print('осталось: пробные',sum(not x['posted'] for x in Q),'лента',sum(not x['posted'] for x in F),'youtube',sum(not x['posted'] for x in YT))
