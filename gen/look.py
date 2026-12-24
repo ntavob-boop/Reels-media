@@ -27,7 +27,7 @@ def frame_photo(name, rng_vals, u):
     """rng_vals: (zoom, cx, cy, dx, dy, dark, warm); u: 0..1 прогресс экрана (медленный наезд)"""
     z, cx, cy, dx, dy, dark, warm = rng_vals
     im = photo(name); h, w = im.shape[:2]
-    s = max(W / w, H / h) * (z + .06 * u)
+    s = max(W / w, H / h) * (z + .13 * u)
     cw, ch = W / s, H / s
     x = np.clip(cx * w + dx * u * w * .04 - cw / 2, 0, w - cw); y = np.clip(cy * h + dy * u * h * .04 - ch / 2, 0, h - ch)
     M = np.float32([[s, 0, -x * s], [0, s, -y * s]])
@@ -50,14 +50,14 @@ def finish(fr, seed):
     return np.clip(fr, 0, 255).astype(np.uint8)
 
 # ---------- рваная бумага ----------
-def torn(w, h, seed, color=PAPER, sides='tb', rot=0.0):
+def torn(w, h, seed, color=PAPER, sides='tb', rot=0.0, amp=(16, 12)):
     r = np.random.default_rng(seed); S = 60; ww, hh = w + 2 * S, h + 2 * S
     def edge(n, amp):
         x = np.cumsum(r.normal(0, 1, n)); x -= np.linspace(x[0], x[-1], n); x = x / (np.abs(x).max() + 1e-6) * amp
         return x + r.normal(0, amp * .12, n)
     m = Image.new('L', (ww, hh), 0); d = ImageDraw.Draw(m)
-    top = edge(ww, 16) if 't' in sides else np.zeros(ww); bot = edge(ww, 16) if 'b' in sides else np.zeros(ww)
-    lef = edge(hh, 12) if 'l' in sides else np.zeros(hh); rig = edge(hh, 12) if 'r' in sides else np.zeros(hh)
+    top = edge(ww, amp[0]) if 't' in sides else np.zeros(ww); bot = edge(ww, amp[0]) if 'b' in sides else np.zeros(ww)
+    lef = edge(hh, amp[1]) if 'l' in sides else np.zeros(hh); rig = edge(hh, amp[1]) if 'r' in sides else np.zeros(hh)
     pts = [(x, S + top[x]) for x in range(S, ww - S, 3)] + [(ww - S + rig[y], y) for y in range(S, hh - S, 3)] + \
           [(x, hh - S + bot[x]) for x in range(ww - S, S, -3)] + [(S + lef[y], y) for y in range(hh - S, S, -3)]
     d.polygon(pts, fill=255)
