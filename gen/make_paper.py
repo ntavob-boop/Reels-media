@@ -3,7 +3,7 @@
 Формат: README.md, раздел «Стиль paper»."""
 import sys, os, json, subprocess, random, glob, math
 from look import *
-FPS = 30; CTA = 'Подробнее в шапке профиля 👆'
+FPS = 30; CTA0 = CTA = 'Подробнее в шапке профиля 👆'  # в spec можно задать свой "cta" (лента: «Подпишись, чтобы не пропустить старт»)
 USAGE = f'{D}/photos/usage.json'
 KRAFT = (196, 162, 118); GREEN = (38, 76, 62); TAPE = (234, 224, 200)
 
@@ -266,4 +266,5 @@ def run(v, outdir):
 if __name__ == '__main__':
     S = json.load(open(sys.argv[1])); os.makedirs(sys.argv[2], exist_ok=True)
     for v in S:
+        CTA = v.get('cta', CTA0)
         if len(sys.argv) < 4 or v['name'] in sys.argv[3:]: run(v, sys.argv[2])
