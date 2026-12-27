@@ -3,11 +3,7 @@
 Формат: README.md, раздел «Стиль paper»."""
 import sys, os, json, subprocess, random, glob, math
 from look import *
-<<<<<<< Updated upstream
 FPS = 30; CTA0 = CTA = 'Подробнее в шапке профиля 👆'  # в spec можно задать свой "cta" (лента: «Подпишись, чтобы не пропустить старт»)
-=======
-FPS = 30; CTA0 = CTA = 'Подробнее в шапке профиля 👆'
->>>>>>> Stashed changes
 USAGE = f'{D}/photos/usage.json'
 KRAFT = (196, 162, 118); GREEN = (38, 76, 62); TAPE = (234, 224, 200)
 
