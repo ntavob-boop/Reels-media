@@ -1,10 +1,12 @@
 """python3 gen/add.py posts.json  — проверяет подписи и ставит готовые видео из v/ в очереди.
 posts.json: [{"name","title","caption","feed":true|false}]  caption = только первая часть, концовка добавляется сама.
 feed true -> лента Instagram, false -> пробные рилз. На YouTube идут все.
-В TikTok (tiktok_queue.json) за запуск идёт одно: первое с feed true, если там меньше 30 невышедших."""
+В TikTok (tiktok_queue.json) за запуск идёт одно: первое с feed true, если там меньше 30 невышедших.
+"course": true (решение Нади от 27.12.2026) -> видео про обучение без воды: концовка подписи C, только пробные (queue.json), без YouTube и TikTok."""
 import json,re,sys,os,datetime
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');os.chdir(R)
 E="Я сама работаю с нейросетями и собрала два материала: «Иди к клиенту» — где искать заказчиков и что им писать, и «Не бойся клиента» — как договориться об условиях, правках и сроках и отвечать на возражения. Подробнее — в шапке профиля 👆"
+C="Я AI-креатор и собираю короткое обучение по нейросетям без воды: видеоуроки, где я показываю на экране, что нажать и что написать, с примерами. К концу обучения у тебя будет своё видео. Подпишись, чтобы не пропустить старт 🤍"
 Y=E.replace("в шапке профиля 👆","по ссылке в профиле канала 👆\nhttps://taplink.cc/idiklientu")
 BAD=re.compile(r'гайд|бонус|подар|окуп|купи(?!ть корм|ть хлеб)|покупай|скидк(?!у|а|и|е)|деньг|руб|₽|ролик|спокойн|плейбук|шаблон|честно|девочк|гарант|—|–',re.I)
 def load(f): return json.load(open(f)) if os.path.exists(f) else []
@@ -17,8 +19,11 @@ def add(posts,first=False):
         n=p['name'];assert n not in names,('имя уже есть',n);assert p['title'] not in titles,('такой заголовок уже был',p['title'])
         assert os.path.exists(f'v/{n}.mp4'),('нет видео',n);assert len(p['title'])<=100
         m=BAD.search(p['title']+' '+p['caption']);assert not m,('запрещённое слово',m.group(),n)
-        assert p['caption'].count('AI-креатор')==1,('AI-креатор в подписи должен быть ровно один раз',n)
         u=f'https://ntavob-boop.github.io/Reels-media/v/{n}.mp4'
+        if p.get('course'):
+            assert 'AI-креатор' not in p['caption'],('AI-креатор уже есть в концовке',n);assert not p.get('feed'),('обучение только в пробные',n)
+            q.append(dict(name=n,url=u,caption=p['caption']+'\n\n'+C,posted=False,course=True));names.add(n);continue
+        assert p['caption'].count('AI-креатор')==1,('AI-креатор в подписи должен быть ровно один раз',n)
         (f if p.get('feed') else q).append(dict(name=n,url=u,caption=p['caption']+'\n\n'+E,posted=False))
         y.append(dict(name=n,url=u,title=p['title'],description=p['caption']+'\n\n'+Y,posted=False,new=True));names.add(n)
     t=next((p for p in posts if p.get('feed')),None)

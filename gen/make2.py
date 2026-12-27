@@ -3,7 +3,7 @@
 import json,random
 from eng import *
 D=os.path.dirname(os.path.abspath(__file__));FD=f'{D}/fonts/'
-CTA='Подробнее в шапке профиля 👆'
+CTA0=CTA='Подробнее в шапке профиля 👆'  # spec: "cta" меняет строку на последнем экране
 def vf(p,s,wg):
     f=ImageFont.truetype(p,s)
     try: f.set_variation_by_axes([wg])
@@ -150,6 +150,7 @@ def scene_big(v,b,t,T,k):
         if '_C' in b: kin(fr,b['_C'],y+90,t-1.0)
     return fr
 def run(v,out):
+    global CTA; CTA=v.get('cta',CTA0)
     bs=v['beats'];dur=round(sum(b['sec'] for b in bs),2);assert 8<=dur<=11.5,dur
     prep(v);st=v['style']
     bg=blob_bg(v['_seed']) if st=='story' else paper(v['_seed']) if st=='note' else None
