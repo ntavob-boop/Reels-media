@@ -3,7 +3,11 @@
 Формат: README.md, раздел «Стиль paper»."""
 import sys, os, json, subprocess, random, glob, math
 from look import *
+<<<<<<< Updated upstream
 FPS = 30; CTA0 = CTA = 'Подробнее в шапке профиля 👆'  # в spec можно задать свой "cta" (лента: «Подпишись, чтобы не пропустить старт»)
+=======
+FPS = 30; CTA0 = CTA = 'Подробнее в шапке профиля 👆'
+>>>>>>> Stashed changes
 USAGE = f'{D}/photos/usage.json'
 KRAFT = (196, 162, 118); GREEN = (38, 76, 62); TAPE = (234, 224, 200)
 
@@ -229,6 +233,7 @@ def audio(v, dur, out):
 
 LAYOUTS = ['paper_low', 'paper_top', 'onphoto']
 def run(v, outdir):
+    global CTA; CTA = v.get('cta', CTA0)  # своя последняя строка, например для прогрева
     seed = v.get('seed') or sum(map(ord, v['name'])) * 7; v['_seed'] = seed; rng = random.Random(seed); nrng = np.random.default_rng(seed)
     bs = v['beats']; dur = round(sum(b['sec'] for b in bs), 2); assert 8 <= dur <= 12, ('длина', dur)
     ph = v.get('photos') or pick_photos(len(bs), rng); assert len(set(ph)) == len(bs), 'фото на экранах должны быть разные'

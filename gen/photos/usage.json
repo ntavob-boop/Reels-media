@@ -1,4 +1,5 @@
 {
+<<<<<<< Updated upstream
  "bruschatka": 3,
  "chay": 3,
  "domiki": 4,
@@ -17,4 +18,24 @@
  "terrasa": 4,
  "tyurbe": 4,
  "ulochka_el": 3
+=======
+ "bruschatka": 4,
+ "chay": 3,
+ "domiki": 3,
+ "dver": 4,
+ "fonar": 4,
+ "kar": 4,
+ "kartina": 4,
+ "kot_derevo": 4,
+ "kot_skameyka": 4,
+ "markiza": 4,
+ "maslo": 4,
+ "olen": 4,
+ "palmy": 3,
+ "sofia_garden": 4,
+ "stena": 4,
+ "terrasa": 3,
+ "tyurbe": 4,
+ "ulochka_el": 4
+>>>>>>> Stashed changes
 }
