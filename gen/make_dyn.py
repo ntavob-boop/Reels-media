@@ -9,6 +9,11 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_fx as fx
+SPLIT = 1060; CREAM = (248, 243, 235); TERRA = (168, 84, 52)
+CARD = (40, 1010, 1040, 1610)
+FD = f'{os.path.dirname(os.path.abspath(__file__))}/fonts/dela-gothic-one-400.ttf'; FR = f'{os.path.dirname(os.path.abspath(__file__))}/fonts/rubik-900.ttf'
+PALS = [((255, 46, 126), (255, 122, 0)), ((47, 107, 255), (155, 60, 255)), ((214, 22, 52), (140, 10, 60)), ((0, 150, 110), (0, 95, 140)), ((255, 90, 60), (210, 30, 120))]
+PAL = PALS[0]
 D = fx.D; R = os.path.normpath(os.path.join(D, '..')); W, H, FPS = 1080, 1920, 30
 BAND = (int(H * .54), int(H * .84))
 _r = np.arange(H, dtype=np.float32); _f = 110
@@ -26,6 +31,16 @@ def photo_frames(path, n, seed):
         z = 1 + .1 * i / n; cw, ch = int(W * 1.12 / z), int(H * 1.12 / z); x = (im.shape[1] - cw) // 2 + int(d * 25 * i / n); y = (im.shape[0] - ch) // 2
         out.append(cv2.resize(im[y:y + ch, x:x + cw], (W, H)))
     return np.array(out)
+def _card():
+    from PIL import ImageFilter
+    im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); x0, y0, x1, y1 = CARD
+    d.rounded_rectangle((x0, y0 + 14, x1, y1 + 14), 46, fill=(0, 0, 0, 110)); im = im.filter(ImageFilter.GaussianBlur(22)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle(CARD, 46, fill=CREAM + (246,)); d.rounded_rectangle((x0 + 14, y0 + 14, x1 - 14, y1 - 14), 36, outline=TERRA + (90,), width=2)
+    return np.array(im).astype(np.float32)
+CARDL = None
+def split_bg(a):
+    global CARDL
+    return a.astype(np.float32) * .97
 def grade(a, video):
     a = a.astype(np.float32) * .93
     if video:
@@ -39,17 +54,65 @@ def shadow(l):
     out[..., :3] = l[..., :3] * a; out[..., 3] = np.clip(l[..., 3] + sh * (1 - a[..., 0]), 0, 255)
     with np.errstate(invalid='ignore', divide='ignore'): out[..., :3] = np.nan_to_num(out[..., :3] / (out[..., 3:4] / 255))
     return out
+def pop_layers(sc):
+    from PIL import ImageFont, ImageFilter
+    c1, c2 = PAL; x0, y0, x1, y1 = CARD; cw, chh = x1 - x0, y1 - y0
+    base = Image.new('RGBA', (cw, chh)); g = np.zeros((chh, cw, 4), np.uint8); tt = np.linspace(0, 1, cw)[None, :, None] * .6 + np.linspace(0, 1, chh)[:, None, None] * .4
+    g[..., :3] = (np.array(c1) * (1 - tt) + np.array(c2) * tt).astype(np.uint8); g[..., 3] = 255
+    m = Image.new('L', (cw, chh)); ImageDraw.Draw(m).rounded_rectangle((0, 0, cw, chh), 44, fill=255)
+    base.paste(Image.fromarray(g), (0, 0), m)
+    tk = []
+    for w, a in fx.toks(sc['text']):
+        if a and tk and tk[-1][1]: tk[-1] = (tk[-1][0] + ' ' + w.upper(), True)
+        else: tk.append((w.upper(), a))
+    size = sc.get('size', 80 if not sc.get('cta') else 64)
+    def lay(sz):
+        f = ImageFont.truetype(FD, sz); sp = f.getlength(' ') * 1.1; pad = sz * .22; lines = [[]]; maxw = cw - 110
+        for w, a in tk:
+            ww = f.getlength(w) + (2 * pad if a else 0); cur = sum(x[2] for x in lines[-1]) + sp * len(lines[-1])
+            if lines[-1] and cur + ww > maxw: lines.append([])
+            lines[-1].append((w, a, ww))
+        return f, lines, sp, pad
+    while True:
+        f, lines, sp, pad = lay(size)
+        if (len(lines) <= (4 if not sc.get('cta') else 3) and all(sum(x[2] for x in l) + sp * (len(l) - 1) <= cw - 110 for l in lines)) or size < 40: break
+        size -= 4
+    lh = int(size * 1.5); th = lh * len(lines) + (130 if sc.get('cta') else 0); ty = (chh - th) / 2
+    out = []; n = sum(len(l) for l in lines)
+    for k in range(1, n + 1):
+        card = base.copy(); d = ImageDraw.Draw(card); c = 0
+        for i, l in enumerate(lines):
+            tw = sum(x[2] for x in l) + sp * (len(l) - 1); x = (cw - tw) / 2; y = ty + i * lh
+            for w, a, ww in l:
+                if c < k:
+                    if a:
+                        bb = f.getbbox('ЁЙ'); d.rounded_rectangle((x, y + bb[1] - size * .2, x + ww, y + f.getbbox('А')[3] + size * .2), int(size * .2), fill=(255, 255, 255, 255))
+                        d.text((x + pad, y), w, font=f, fill=c1)
+                    else:
+                        d.text((x + 3, y + 4), w, font=f, fill=(0, 0, 0, 70)); d.text((x, y), w, font=f, fill=(255, 255, 255))
+                x += ww + sp; c += 1
+        if sc.get('cta') and k == n:
+            cf = ImageFont.truetype(FR, 46); t = 'Ссылка в профиле'; bw = cf.getlength(t) + 150; by = ty + lh * len(lines) + 30
+            d.rounded_rectangle(((cw - bw) / 2, by, (cw + bw) / 2, by + 100), 50, fill=(255, 255, 255))
+            d.text(((cw - bw) / 2 + 45, by + 22), t, font=cf, fill=c1); e = fx.emoji('👆', 52); card.paste(e, (int((cw + bw) / 2 - 95), int(by + 22)), e)
+        full = Image.new('RGBA', (W, H)); sh = Image.new('RGBA', (W, H)); ImageDraw.Draw(sh).rounded_rectangle((x0 + 6, y0 + 20, x1 + 6, y1 + 20), 44, fill=(0, 0, 0, 120))
+        full.alpha_composite(sh.filter(ImageFilter.GaussianBlur(20))); full.paste(card, (x0, y0), card)
+        full = full.rotate(sc.get('tilt', -2.5), resample=Image.BICUBIC, center=((x0 + x1) / 2, (y0 + y1) / 2))
+        out.append(np.array(full).astype(np.float32))
+    return out
 def text_layers(sc):
-    tk = fx.toks(sc['text']); f, L = fx.fit(tk, fx.FU, 'Black', W - 140, 5, sc.get('size', 96 if not sc.get('cta') else 80))
-    bh = fx.text_block_h(L, f); y0 = (BAND[0] + BAND[1]) / 2 - bh / 2 - (60 if sc.get('cta') else 0)
+    return pop_layers(sc)
+def text_layers_old(sc):
+    tk = fx.toks(sc['text']); f, L = fx.fit(tk, fx.FU, 'Black', CARD[2] - CARD[0] - 110, 4, sc.get('size', 68 if not sc.get('cta') else 58))
+    bh = fx.text_block_h(L, f); y0 = (CARD[1] + CARD[3]) / 2 - bh / 2 - (60 if sc.get('cta') else 8)
     layers = []
     for k in range(1, len(tk) + 1):
-        im = Image.new('RGBA', (W, H)); fx.draw_text(im, L, f, y0, fx.WHITE, fx.GOLD, shown=k); layers.append(shadow(np.array(im).astype(np.float32)))
+        im = Image.new('RGBA', (W, H)); fx.draw_text(im, L, f, y0, fx.INK, TERRA, shown=k); layers.append(np.array(im).astype(np.float32))
     if sc.get('cta'):
         im = Image.fromarray(layers[-1].astype(np.uint8)); d = ImageDraw.Draw(im)
-        cta = 'Ссылка в профиле 👆'; cf = fx.font(fx.FU, 50, 'Bold'); cw = cf.getlength('Ссылка в профиле') + 150; yb = int(y0 + bh + 50)
-        d.rounded_rectangle(((W - cw) / 2, yb, (W + cw) / 2, yb + 112), 56, fill=fx.GOLD); fx.draw_text(im, [[(w, False) for w in cta.split()]], cf, yb + 22, fx.INK, fx.INK)
-        layers[-1] = shadow(np.array(im).astype(np.float32))
+        cta = 'Ссылка в профиле 👆'; cf = fx.font(fx.FU, 44, 'Bold'); cw = cf.getlength('Ссылка в профиле') + 140; yb = int(y0 + bh + 50)
+        d.rounded_rectangle(((W - cw) / 2, yb, (W + cw) / 2, yb + 100), 50, fill=TERRA); fx.draw_text(im, [[(w, False) for w in cta.split()]], cf, yb + 20, CREAM, CREAM)
+        layers[-1] = np.array(im).astype(np.float32)
     return layers
 def comp(bg, lay):
     a = lay[..., 3:4] / 255; return bg * (1 - a) + lay[..., :3] * a
@@ -58,7 +121,7 @@ def zoom(a, z):
     h, w = int(H / z), int(W / z); y, x = (H - h) // 2, (W - w) // 2
     return cv2.resize(a[y:y + h, x:x + w], (W, H))
 def run(v, out):
-    seed = v.get('seed', 1); r = random.Random(seed); dur = sum(s['sec'] for s in v['scenes']); m = f"{D}/music/{v['music']}"
+    global PAL; seed = v.get('seed', 1); r = random.Random(seed); PAL = PALS[v.get('pal', seed) % len(PALS)]; dur = sum(s['sec'] for s in v['scenes']); m = f"{D}/music/{v['music']}"
     ms = v.get('music_start', r.uniform(8, max(8, vlen(m) - dur - 5)))
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-ss', f'{ms:.2f}', '-i', m,
                           '-map', '0:v', '-map', '1:a', '-af', f'afade=t=in:d=0.2,afade=t=out:st={dur - .5:.2f}:d=0.5', '-t', f'{dur:.3f}', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'fast', '-crf', '19',
@@ -66,12 +129,14 @@ def run(v, out):
     for i, sc in enumerate(v['scenes']):
         n = int(round(sc['sec'] * FPS)); src = os.path.join(R, sc['bg']); video = src.endswith('.mp4')
         frames = clip_frames(src, sc.get('at', r.uniform(.3, max(.3, vlen(src) - sc['sec'] - .3))), n) if video else photo_frames(src, n, seed + i)
-        layers = text_layers(sc); nw = len(layers); per = min(.09, sc['sec'] * .35 / nw)
+        layers = text_layers(sc); nw = len(layers); per = min(.14 if i == 0 else .09, sc['sec'] * .4 / nw)
         for fi in range(n):
-            t = fi / FPS; bg = grade(frames[fi], video)
-            if t < .3: bg = zoom(bg, 1 + .08 * (1 - fx.ease(t / .3)))
+            t = fi / FPS; fr = frames[fi]
+            if t < .3: fr = zoom(fr, 1 + .06 * (1 - fx.ease(t / .3)))
+            bg = split_bg(fr)
+            pass
             k = min(nw, int(t / per) + 1); a = comp(bg, layers[k - 1])
-            if i and t < .1: a = a + (255 - a) * (.55 * (1 - t / .1))
+            if i and t < .1: a = a + (255 - a) * (.35 * (1 - t / .1))
             p.stdin.write(np.clip(a, 0, 255).astype(np.uint8).tobytes())
     p.stdin.close(); assert p.wait() == 0; print(v['name'], 'ok', round(dur, 1), flush=True)
 if __name__ == '__main__':
