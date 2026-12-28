@@ -57,7 +57,13 @@ def shadow(l):
     return out
 def pop_layers(sc):
     from PIL import ImageFont, ImageFilter
-    c1, c2 = PAL; x0, y0, x1, y1 = CARD; cw, chh = x1 - x0, y1 - y0
+    c1, c2 = PAL; x0, y0, x1, y1 = CARD
+    if sc.get('_clean'):
+        from PIL import ImageFont as _IF
+        n_est = max(1, len(sc['text']) // 22 + 1) if not sc.get('cta') else max(1, len(sc['text']) // 26 + 1)
+        hh = int(min(4, n_est) * 80 * 1.5 + (150 if sc.get('cta') else 0) + 120); yc = 1330
+        y0, y1 = yc - hh // 2, yc + hh // 2
+    cw, chh = x1 - x0, y1 - y0
     base = Image.new('RGBA', (cw, chh)); g = np.zeros((chh, cw, 4), np.uint8); tt = np.linspace(0, 1, cw)[None, :, None] * .6 + np.linspace(0, 1, chh)[:, None, None] * .4
     g[..., :3] = (np.array(c1) * (1 - tt) + np.array(c2) * tt).astype(np.uint8); g[..., 3] = 255
     m = Image.new('L', (cw, chh)); ImageDraw.Draw(m).rounded_rectangle((0, 0, cw, chh), 44, fill=255)
@@ -165,8 +171,8 @@ def run(v, out):
                           '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', f"{out}/{v['name']}.mp4"], stdin=subprocess.PIPE)
     for i, sc in enumerate(v['scenes']):
         n = int(round(sc['sec'] * FPS)); src = os.path.join(R, sc['bg']); video = src.endswith('.mp4')
-        frames = clip_frames(src, sc.get('at', r.uniform(.3, max(.3, vlen(src) - sc['sec'] - .3))), n, top=(STYLE == 'elegant')) if video else photo_frames(src, n, seed + i)
-        layers = text_layers(sc); nw = len(layers); per = min((.1 if i == 0 else .08) if STYLE == 'pop' else .28, sc['sec'] * .4 / nw)
+        frames = clip_frames(src, sc.get('at', r.uniform(.3, max(.3, vlen(src) - sc['sec'] - .3))), n, top=(STYLE == 'elegant' and sc['bg'].startswith('v/'))) if video else photo_frames(src, n, seed + i)
+        sc['_clean'] = not sc['bg'].startswith('v/'); layers = text_layers(sc); nw = len(layers); per = min((.1 if i == 0 else .08) if STYLE == 'pop' else .28, sc['sec'] * .4 / nw)
         for fi in range(n):
             t = fi / FPS; fr = frames[fi]
             if t < .3: fr = zoom(fr, 1 + .06 * (1 - fx.ease(t / .3)))
