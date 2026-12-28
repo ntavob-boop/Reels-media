@@ -40,7 +40,7 @@ def _card():
 CARDL = None
 def split_bg(a):
     global CARDL
-    return a.astype(np.float32) * .97
+    return a.astype(np.float32) * (.97 if STYLE == 'pop' else .86)
 def grade(a, video):
     a = a.astype(np.float32) * .93
     if video:
@@ -100,8 +100,44 @@ def pop_layers(sc):
         full = full.rotate(sc.get('tilt', -2.5), resample=Image.BICUBIC, center=((x0 + x1) / 2, (y0 + y1) / 2))
         out.append(np.array(full).astype(np.float32))
     return out
+FS = f'{os.path.dirname(os.path.abspath(__file__))}/fonts/marck-script-400.ttf'; FP = f'{os.path.dirname(os.path.abspath(__file__))}/fonts/playfair-display-500.ttf'
+STYLE = 'pop'
+def elegant_layers(sc):
+    from PIL import ImageFont, ImageFilter
+    segs = []
+    for w, a in fx.toks(sc['text']):
+        if segs and segs[-1][1] == a: segs[-1][0].append(w)
+        else: segs.append(([w], a))
+    maxw = W - 150; lines = []
+    for words, a in segs:
+        sz = 132 if a else 88; font = FP if a else FS
+        while True:
+            f = ImageFont.truetype(font, sz); sp = f.getlength(' '); cur = [[]]
+            for w in words:
+                if cur[-1] and f.getlength(' '.join(cur[-1] + [w])) > maxw: cur.append([])
+                cur[-1].append(w)
+            if (all(f.getlength(' '.join(l)) <= maxw for l in cur) and len(cur) <= (2 if a else 3)) or sz < 40: break
+            sz -= 6
+        for l in cur: lines.append((' '.join(l), f, a))
+    hs = [int(f.size * (1.12 if a else 1.18)) for _, f, a in lines]; th = sum(hs) + (140 if sc.get('cta') else 0)
+    y = H * .56 - th / 2; out = []
+    base = Image.new('RGBA', (W, H)); gl = Image.new('L', (W, H)); ImageDraw.Draw(gl).ellipse((-80, y - 200, W + 80, y + th + 200), fill=150)
+    gl = gl.filter(ImageFilter.GaussianBlur(120)); base.putalpha(gl)
+    pos = []; yy = y
+    for (t, f, a), h in zip(lines, hs): pos.append((t, f, a, (W - f.getlength(t)) / 2, yy)); yy += h
+    for k in range(1, len(pos) + 1):
+        im = base.copy(); d = ImageDraw.Draw(im)
+        for t, f, a, x, y1 in pos[:k]:
+            col = (250, 246, 238) if a else (240, 222, 190)
+            d.text((x + 2, y1 + 3), t, font=f, fill=(0, 0, 0, 120)); d.text((x, y1), t, font=f, fill=col)
+        if sc.get('cta') and k == len(pos):
+            cf = ImageFont.truetype(FS, 62); tt = 'ссылка в профиле'; bw = cf.getlength(tt) + 140; by = yy + 40
+            d.rounded_rectangle(((W - bw) / 2, by, (W + bw) / 2, by + 104), 52, outline=(240, 222, 190), width=3)
+            d.text(((W - bw) / 2 + 40, by + 14), tt, font=cf, fill=(250, 246, 238)); e = fx.emoji('👆', 54); im.paste(e, (int((W + bw) / 2 - 95), int(by + 24)), e)
+        out.append(np.array(im).astype(np.float32))
+    return out
 def text_layers(sc):
-    return pop_layers(sc)
+    return elegant_layers(sc) if STYLE == 'elegant' else pop_layers(sc)
 def text_layers_old(sc):
     tk = fx.toks(sc['text']); f, L = fx.fit(tk, fx.FU, 'Black', CARD[2] - CARD[0] - 110, 4, sc.get('size', 68 if not sc.get('cta') else 58))
     bh = fx.text_block_h(L, f); y0 = (CARD[1] + CARD[3]) / 2 - bh / 2 - (60 if sc.get('cta') else 8)
@@ -121,7 +157,7 @@ def zoom(a, z):
     h, w = int(H / z), int(W / z); y, x = (H - h) // 2, (W - w) // 2
     return cv2.resize(a[y:y + h, x:x + w], (W, H))
 def run(v, out):
-    global PAL; seed = v.get('seed', 1); r = random.Random(seed); PAL = PALS[v.get('pal', seed) % len(PALS)]; dur = sum(s['sec'] for s in v['scenes']); m = f"{D}/music/{v['music']}"
+    global PAL, STYLE; STYLE = v.get('style', 'pop'); seed = v.get('seed', 1); r = random.Random(seed); PAL = PALS[v.get('pal', seed) % len(PALS)]; dur = sum(s['sec'] for s in v['scenes']); m = f"{D}/music/{v['music']}"
     ms = v.get('music_start', r.uniform(8, max(8, vlen(m) - dur - 5)))
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-ss', f'{ms:.2f}', '-i', m,
                           '-map', '0:v', '-map', '1:a', '-af', f'afade=t=in:d=0.2,afade=t=out:st={dur - .5:.2f}:d=0.5', '-t', f'{dur:.3f}', '-c:v', 'libx264', '-profile:v', 'high', '-preset', 'fast', '-crf', '19',
@@ -129,7 +165,7 @@ def run(v, out):
     for i, sc in enumerate(v['scenes']):
         n = int(round(sc['sec'] * FPS)); src = os.path.join(R, sc['bg']); video = src.endswith('.mp4')
         frames = clip_frames(src, sc.get('at', r.uniform(.3, max(.3, vlen(src) - sc['sec'] - .3))), n) if video else photo_frames(src, n, seed + i)
-        layers = text_layers(sc); nw = len(layers); per = min(.14 if i == 0 else .09, sc['sec'] * .4 / nw)
+        layers = text_layers(sc); nw = len(layers); per = min((.14 if i == 0 else .09) if STYLE == 'pop' else .35, sc['sec'] * .45 / nw)
         for fi in range(n):
             t = fi / FPS; fr = frames[fi]
             if t < .3: fr = zoom(fr, 1 + .06 * (1 - fx.ease(t / .3)))

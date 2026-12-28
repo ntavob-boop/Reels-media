@@ -1,0 +1,206 @@
+[
+ {
+  "name": "AL1228_e_shok",
+  "style": "elegant",
+  "music": "inspirational_strings.mp3",
+  "seed": 31,
+  "scenes": [
+   {
+    "text": "Я в шоке, что вытворяет *мой ИИ-агент*",
+    "sec": 2.8,
+    "bg": "gen/my/nadya_ny1.jpg"
+   },
+   {
+    "text": "*60 рилз* за час, и монтаж без меня",
+    "sec": 2.0,
+    "bg": "gen/my/bg_window.jpg"
+   },
+   {
+    "text": "хуки, подписи и публикация *тоже он*",
+    "sec": 2.0,
+    "bg": "gen/my/bg_market.jpg"
+   },
+   {
+    "text": "а я в это время *отдыхаю*",
+    "sec": 1.8,
+    "bg": "gen/my/nadya_ny_porch_red.jpg"
+   },
+   {
+    "text": "как настроить такого агента, *пошагово*",
+    "sec": 2.5,
+    "bg": "gen/my/bg_cabin_night.jpg",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_e_ponimaete",
+  "style": "elegant",
+  "music": "california.mp3",
+  "seed": 32,
+  "scenes": [
+   {
+    "text": "Вы вообще понимаете, *что происходит?*",
+    "sec": 2.8,
+    "bg": "gen/my/bg_forest_deer.jpg"
+   },
+   {
+    "text": "мои рилз монтирует *ИИ-агент*",
+    "sec": 2.0,
+    "bg": "gen/my/nadya_ny_green.jpg"
+   },
+   {
+    "text": "*30 рилз* за полчаса",
+    "sec": 1.8,
+    "bg": "gen/my/bg_window.jpg"
+   },
+   {
+    "text": "и сам их *выкладывает*",
+    "sec": 1.8,
+    "bg": "gen/my/bg_market.jpg"
+   },
+   {
+    "text": "новая реальность, *всё в руководстве*",
+    "sec": 2.5,
+    "bg": "gen/my/nadya_ny_street_red.jpg",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_e_150",
+  "style": "elegant",
+  "music": "upbeat_inspiring.mp3",
+  "seed": 33,
+  "scenes": [
+   {
+    "text": "*150 рилз* в месяц",
+    "sec": 2.4,
+    "bg": "gen/my/bg_market.jpg"
+   },
+   {
+    "text": "без монтажёра. *Без команды*",
+    "sec": 2.0,
+    "bg": "gen/my/nadya_ny_porch_red.jpg"
+   },
+   {
+    "text": "с помощью *Claude*",
+    "sec": 1.8,
+    "bg": "gen/my/bg_cabin_night.jpg"
+   },
+   {
+    "text": "пока я с дочкой *и клиентами*",
+    "sec": 2.0,
+    "bg": "gen/my/nadya_ny1.jpg"
+   },
+   {
+    "text": "хочешь так же? *Всё по шагам*",
+    "sec": 2.5,
+    "bg": "gen/my/bg_forest_deer.jpg",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_e_novaya",
+  "style": "elegant",
+  "music": "fuzz_drifter.mp3",
+  "seed": 34,
+  "scenes": [
+   {
+    "text": "*Новая реальность:* рилз без монтажа и без команды",
+    "sec": 2.8,
+    "bg": "gen/my/nadya_ny_street_red.jpg"
+   },
+   {
+    "text": "их собирает *ИИ-агент*",
+    "sec": 1.9,
+    "bg": "gen/my/bg_window.jpg"
+   },
+   {
+    "text": "*60 штук* за час",
+    "sec": 1.8,
+    "bg": "gen/my/bg_forest_deer.jpg"
+   },
+   {
+    "text": "пока я *отдыхаю*",
+    "sec": 1.8,
+    "bg": "gen/my/nadya_ny_green.jpg"
+   },
+   {
+    "text": "как настроить такого агента, *пошагово*",
+    "sec": 2.5,
+    "bg": "gen/my/bg_market.jpg",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_e_slozhno",
+  "style": "elegant",
+  "music": "inspirational_strings.mp3",
+  "seed": 35,
+  "scenes": [
+   {
+    "text": "*сложно* каждый день придумывать хуки",
+    "sec": 2.6,
+    "bg": "gen/my/bg_window.jpg"
+   },
+   {
+    "text": "*ещё сложнее* монтировать и выкладывать рилз",
+    "sec": 2.3,
+    "bg": "gen/my/bg_cabin_night.jpg"
+   },
+   {
+    "text": "*а можно* отдать всё это ИИ-агенту",
+    "sec": 2.2,
+    "bg": "gen/my/nadya_ny1.jpg"
+   },
+   {
+    "text": "*30 рилз* за полчаса, без твоего участия",
+    "sec": 2.0,
+    "bg": "gen/my/bg_market.jpg"
+   },
+   {
+    "text": "как его подключить, *пошагово*",
+    "sec": 2.5,
+    "bg": "gen/my/nadya_ny_porch_red.jpg",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_e_dekabr",
+  "style": "elegant",
+  "music": "california.mp3",
+  "seed": 36,
+  "scenes": [
+   {
+    "text": "Конец декабря, *а мои рилз выходят сами*",
+    "sec": 2.7,
+    "bg": "gen/my/bg_forest_deer.jpg"
+   },
+   {
+    "text": "их делает и выкладывает *мой ИИ-агент*",
+    "sec": 2.1,
+    "bg": "gen/my/bg_market.jpg"
+   },
+   {
+    "text": "*десятки рилз* за полчаса",
+    "sec": 1.8,
+    "bg": "gen/my/bg_window.jpg"
+   },
+   {
+    "text": "а я *отдыхаю с дочкой*",
+    "sec": 1.9,
+    "bg": "gen/my/nadya_ny_green.jpg"
+   },
+   {
+    "text": "хочешь *такого помощника?*",
+    "sec": 2.5,
+    "bg": "gen/my/nadya_ny_street_red.jpg",
+    "cta": true
+   }
+  ]
+ }
+]
