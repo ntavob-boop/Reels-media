@@ -1,0 +1,464 @@
+[
+ {
+  "name": "AL1229_v_shok",
+  "music": "upbeat_inspiring.mp3",
+  "seed": 60,
+  "scenes": [
+   {
+    "text": "Я до сих пор в шоке, что он *вытворяет с моим аккаунтом*",
+    "sec": 2.0,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "*60 рилз за час*, монтаж без меня",
+    "sec": 1.6,
+    "bg": "gen/my/vid17.mp4"
+   },
+   {
+    "text": "И сам выкладывает *по расписанию*",
+    "sec": 1.6,
+    "bg": "gen/my/vid04.mp4"
+   },
+   {
+    "text": "А я в это время *отдыхаю*",
+    "sec": 1.6,
+    "bg": "gen/my/ph_blonde1.jpg"
+   },
+   {
+    "text": "И сам постит во все соцсети, *пока ты спишь*",
+    "sec": 1.6,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "Как настроить такого агента, *пошагово в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid05.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1229_e_ne_nuzhno",
+  "music": "california.mp3",
+  "seed": 61,
+  "scenes": [
+   {
+    "text": "Больше не нужно *монтировать рилз руками*",
+    "sec": 2.0,
+    "bg": "gen/my/vid07.mp4"
+   },
+   {
+    "text": "*60 рилз за час* делает ИИ-агент",
+    "sec": 1.6,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "хуки и подписи *тоже он*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny_street_red.jpg"
+   },
+   {
+    "text": "а я *занимаюсь своими делами*",
+    "sec": 1.6,
+    "bg": "gen/my/vid11.mp4"
+   },
+   {
+    "text": "Сам постит во все соцсети. *Бесконечно, каждый день*",
+    "sec": 1.6,
+    "bg": "gen/my/vid14.mp4"
+   },
+   {
+    "text": "Хочешь *так же?* Всё по шагам в руководстве",
+    "sec": 2.3,
+    "bg": "gen/my/vid10.mp4",
+    "cta": true
+   }
+  ],
+  "style": "elegant"
+ },
+ {
+  "name": "AL1229_den",
+  "music": "fuzz_drifter.mp3",
+  "seed": 62,
+  "scenes": [
+   {
+    "text": "Как выглядит день блогера, *у которого монтирует Claude*",
+    "sec": 2.0,
+    "bg": "gen/my/vid17.mp4"
+   },
+   {
+    "text": "Утром *проверяю готовые рилз*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny1.jpg"
+   },
+   {
+    "text": "Хуки, монтаж, подписи, публикация *делает агент*",
+    "sec": 1.6,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "Моё дело *идеи*. Остальное *делает он*",
+    "sec": 1.6,
+    "bg": "gen/my/vid15.mp4"
+   },
+   {
+    "text": "И постит во все соцсети, *пока ты завтракаешь*",
+    "sec": 1.6,
+    "bg": "gen/my/vid16.mp4"
+   },
+   {
+    "text": "От регистрации до готовых рилз, *всё в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid18.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1229_e_otkuda",
+  "music": "adventure_uplifting.mp3",
+  "seed": 63,
+  "scenes": [
+   {
+    "text": "Откуда у блогеров *столько рилз каждый день?*",
+    "sec": 2.0,
+    "bg": "gen/my/ph_blonde1.jpg"
+   },
+   {
+    "text": "их делает *ИИ-агент*",
+    "sec": 1.6,
+    "bg": "gen/my/vid17.mp4"
+   },
+   {
+    "text": "*60 рилз за час*",
+    "sec": 1.6,
+    "bg": "gen/my/vid19.mp4"
+   },
+   {
+    "text": "и выкладывает *без них*",
+    "sec": 1.6,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "Работа не кончается: *пока ты ешь, отдыхаешь, спишь*",
+    "sec": 1.6,
+    "bg": "gen/my/ph_blonde1.jpg"
+   },
+   {
+    "text": "Как его подключить, *пошагово в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/nadya_ny_street_red.jpg",
+    "cta": true
+   }
+  ],
+  "style": "elegant"
+ },
+ {
+  "name": "AL1229_minuta",
+  "music": "inspirational_strings.mp3",
+  "seed": 64,
+  "scenes": [
+   {
+    "text": "Этот рилз собран *меньше чем за минуту*",
+    "sec": 2.0,
+    "bg": "gen/my/vid21.mp4"
+   },
+   {
+    "text": "За час *60 таких рилз*",
+    "sec": 1.6,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "Без монтажёра. *Без команды*",
+    "sec": 1.6,
+    "bg": "gen/my/vid17.mp4"
+   },
+   {
+    "text": "Это уже *новая реальность*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny1.jpg"
+   },
+   {
+    "text": "И сам постит, *пока ты готовишь ужин*",
+    "sec": 1.6,
+    "bg": "gen/my/vid22.mp4"
+   },
+   {
+    "text": "Как настроить такого агента, *пошагово в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid10.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1229_e_odin",
+  "music": "upbeat_inspiring.mp3",
+  "seed": 65,
+  "scenes": [
+   {
+    "text": "Один и тот же рилз: руками *целый вечер*",
+    "sec": 2.0,
+    "bg": "gen/my/vid17.mp4"
+   },
+   {
+    "text": "а у ИИ-агента *меньше минуты*",
+    "sec": 1.6,
+    "bg": "gen/my/vid23.mp4"
+   },
+   {
+    "text": "*60 рилз за час*",
+    "sec": 1.6,
+    "bg": "gen/my/ph_blonde1.jpg"
+   },
+   {
+    "text": "и публикация *по расписанию*",
+    "sec": 1.6,
+    "bg": "gen/my/vid03.mp4"
+   },
+   {
+    "text": "Постит во все соцсети, *пока ты с ребёнком*",
+    "sec": 1.6,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "Хочешь *так же?* Всё по шагам в руководстве",
+    "sec": 2.3,
+    "bg": "gen/my/vid04.mp4",
+    "cta": true
+   }
+  ],
+  "style": "elegant"
+ },
+ {
+  "name": "AL1229_bez_programmista",
+  "music": "california.mp3",
+  "seed": 66,
+  "scenes": [
+   {
+    "text": "Подключила ИИ-агента к Instagram *без программиста*",
+    "sec": 2.0,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "Теперь он делает *60 рилз за час*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny_street_red.jpg"
+   },
+   {
+    "text": "И сам *выкладывает* их",
+    "sec": 1.6,
+    "bg": "gen/my/vid05.mp4"
+   },
+   {
+    "text": "Разберётся *даже бабушка*",
+    "sec": 1.6,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "И сам постит во все соцсети, *пока ты спишь*",
+    "sec": 1.6,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "От регистрации до готовых рилз, *всё в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid17.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1229_e_3sek",
+  "music": "fuzz_drifter.mp3",
+  "seed": 67,
+  "scenes": [
+   {
+    "text": "Первые 3 секунды *решают всё*",
+    "sec": 2.0,
+    "bg": "gen/my/nadya_ny1.jpg"
+   },
+   {
+    "text": "поэтому хуки мне пишет *ИИ-агент*",
+    "sec": 1.6,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "*60 рилз за час*",
+    "sec": 1.6,
+    "bg": "gen/my/vid17.mp4"
+   },
+   {
+    "text": "с разными хуками *для теста*",
+    "sec": 1.6,
+    "bg": "gen/my/vid07.mp4"
+   },
+   {
+    "text": "Сам постит во все соцсети. *Бесконечно, каждый день*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny1.jpg"
+   },
+   {
+    "text": "Как его подключить, *пошагово в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/ph_blonde1.jpg",
+    "cta": true
+   }
+  ],
+  "style": "elegant"
+ },
+ {
+  "name": "AL1229_golosom",
+  "music": "adventure_uplifting.mp3",
+  "seed": 68,
+  "scenes": [
+   {
+    "text": "Отправляю идею голосом. *Дальше всё делает Claude*",
+    "sec": 2.0,
+    "bg": "gen/my/vid17.mp4"
+   },
+   {
+    "text": "Хук, монтаж, подпись, *публикация*",
+    "sec": 1.6,
+    "bg": "gen/my/vid11.mp4"
+   },
+   {
+    "text": "*60 рилз за час*",
+    "sec": 1.6,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "Пока я *с дочкой и клиентами*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny_street_red.jpg"
+   },
+   {
+    "text": "И постит во все соцсети, *пока ты завтракаешь*",
+    "sec": 1.6,
+    "bg": "gen/my/vid14.mp4"
+   },
+   {
+    "text": "Как настроить такого агента, *пошагово в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid15.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1229_e_5veshey",
+  "music": "inspirational_strings.mp3",
+  "seed": 69,
+  "scenes": [
+   {
+    "text": "*5 вещей*, которые больше не делаю руками",
+    "sec": 2.0,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "1. хуки *2. монтаж*",
+    "sec": 1.6,
+    "bg": "gen/my/vid17.mp4"
+   },
+   {
+    "text": "3. подписи *4. карусели*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny1.jpg"
+   },
+   {
+    "text": "5. публикация *по расписанию*",
+    "sec": 1.6,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "Работа не кончается: *пока ты ешь, отдыхаешь, спишь*",
+    "sec": 1.6,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "Хочешь *так же?* Всё по шагам в руководстве",
+    "sec": 2.3,
+    "bg": "gen/my/vid16.mp4",
+    "cta": true
+   }
+  ],
+  "style": "elegant"
+ },
+ {
+  "name": "AL1229_150mes",
+  "music": "upbeat_inspiring.mp3",
+  "seed": 70,
+  "scenes": [
+   {
+    "text": "150 рилз в месяц. *Без монтажёра. Без команды*",
+    "sec": 2.0,
+    "bg": "gen/my/vid18.mp4"
+   },
+   {
+    "text": "*60 рилз за час* с помощью Claude",
+    "sec": 1.6,
+    "bg": "gen/my/ph_blonde1.jpg"
+   },
+   {
+    "text": "Instagram, Threads, TikTok, YouTube *по расписанию*",
+    "sec": 1.6,
+    "bg": "gen/my/vid17.mp4"
+   },
+   {
+    "text": "А я *отдыхаю*",
+    "sec": 1.6,
+    "bg": "gen/my/vid19.mp4"
+   },
+   {
+    "text": "И сам постит, *пока ты готовишь ужин*",
+    "sec": 1.6,
+    "bg": "gen/my/vid21.mp4"
+   },
+   {
+    "text": "От регистрации до готовых рилз, *всё в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid10.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1229_e_vot",
+  "music": "california.mp3",
+  "seed": 71,
+  "scenes": [
+   {
+    "text": "Вот что *происходит, пока я сплю*",
+    "sec": 2.0,
+    "bg": "gen/my/nadya_ny_street_red.jpg"
+   },
+   {
+    "text": "ИИ-агент монтирует *60 рилз за час*",
+    "sec": 1.6,
+    "bg": "gen/my/vid22.mp4"
+   },
+   {
+    "text": "пишет хуки и подписи *сам*",
+    "sec": 1.6,
+    "bg": "gen/my/vid10.mp4"
+   },
+   {
+    "text": "и выкладывает *по расписанию*",
+    "sec": 1.6,
+    "bg": "gen/my/vid17.mp4"
+   },
+   {
+    "text": "Постит во все соцсети, *пока ты с ребёнком*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny_street_red.jpg"
+   },
+   {
+    "text": "Как его подключить, *пошагово в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/nadya_ny1.jpg",
+    "cta": true
+   }
+  ],
+  "style": "elegant"
+ }
+]
