@@ -58,16 +58,7 @@ def shadow(l):
 def pop_layers(sc):
     from PIL import ImageFont, ImageFilter
     c1, c2 = PAL; x0, y0, x1, y1 = CARD
-    if sc.get('_clean'):
-        from PIL import ImageFont as _IF
-        n_est = max(1, len(sc['text']) // 22 + 1) if not sc.get('cta') else max(1, len(sc['text']) // 26 + 1)
-        hh = int(min(4, n_est) * 80 * 1.5 + (150 if sc.get('cta') else 0) + 120); yc = 1330
-        y0, y1 = yc - hh // 2, yc + hh // 2
     cw, chh = x1 - x0, y1 - y0
-    base = Image.new('RGBA', (cw, chh)); g = np.zeros((chh, cw, 4), np.uint8); tt = np.linspace(0, 1, cw)[None, :, None] * .6 + np.linspace(0, 1, chh)[:, None, None] * .4
-    g[..., :3] = (np.array(c1) * (1 - tt) + np.array(c2) * tt).astype(np.uint8); g[..., 3] = 255
-    m = Image.new('L', (cw, chh)); ImageDraw.Draw(m).rounded_rectangle((0, 0, cw, chh), 44, fill=255)
-    base.paste(Image.fromarray(g), (0, 0), m)
     tk = []
     for w, a in fx.toks(sc['text']):
         if a and tk and tk[-1][1]: tk[-1] = (tk[-1][0] + ' ' + w.upper(), True)
@@ -84,7 +75,14 @@ def pop_layers(sc):
         f, lines, sp, pad = lay(size)
         if (len(lines) <= (4 if not sc.get('cta') else 3) and all(sum(x[2] for x in l) + sp * (len(l) - 1) <= cw - 110 for l in lines)) or size < 40: break
         size -= 4
-    lh = int(size * 1.5); th = lh * len(lines) + (130 if sc.get('cta') else 0); ty = (chh - th) / 2
+    lh = int(size * 1.5); th = lh * len(lines) + (130 if sc.get('cta') else 0)
+    if sc.get('_clean'):
+        chh = th + 130; y0 = 1330 - chh // 2; y1 = y0 + chh
+    ty = (chh - th) / 2
+    base = Image.new('RGBA', (cw, chh)); g = np.zeros((chh, cw, 4), np.uint8); tt = np.linspace(0, 1, cw)[None, :, None] * .6 + np.linspace(0, 1, chh)[:, None, None] * .4
+    g[..., :3] = (np.array(c1) * (1 - tt) + np.array(c2) * tt).astype(np.uint8); g[..., 3] = 255
+    m = Image.new('L', (cw, chh)); ImageDraw.Draw(m).rounded_rectangle((0, 0, cw, chh), 44, fill=255)
+    base.paste(Image.fromarray(g), (0, 0), m)
     out = []; n = sum(len(l) for l in lines)
     for k in range(1, n + 1):
         card = base.copy(); d = ImageDraw.Draw(card); c = 0
