@@ -107,9 +107,10 @@ class Winter:
             s.cache[k] = im.resize((int(im.width * sc), int(im.height * sc)), Image.LANCZOS)
         return s.cache[k]
     def frame(s, k, t, T, dark=0.42):
-        im = s.photo(k); z = 1 + 0.08 * t / max(T, .1); w, h = int(W * 1.15 / z * z), 0
-        cw, ch = int(im.width / (1 + 0.08 * t / max(T, .1))), int(im.height / (1 + 0.08 * t / max(T, .1)))
+        im = s.photo(k); zz = 1 + 0.08 * t / max(T, .1)
+        cw, ch = int(W * 1.15 / zz), int(H * 1.15 / zz)
         kk = k if isinstance(k, int) else 1; x = (im.width - cw) // 2 + int((kk % 2 * 2 - 1) * 30 * t / max(T, .1)); y = (im.height - ch) // 2
+        x = max(0, min(im.width - cw, x)); y = max(0, min(im.height - ch, y))
         bg = im.crop((x, y, x + cw, y + ch)).resize((W, H)).convert('RGBA')
         a = np.array(bg).astype(np.float32); a[..., :3] *= (1 - dark); a[..., 2] += 28; a[..., 1] += 8
         g = np.linspace(0, 1, H)[:, None] ** 2 * 90; a[..., :3] -= g[..., None] * .6

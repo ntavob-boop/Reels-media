@@ -1,0 +1,267 @@
+[
+ {
+  "name": "AL1228_vylozhil",
+  "music": "fuzz_drifter.mp3",
+  "seed": 3,
+  "scenes": [
+   {
+    "text": "Этот рилз выложил *мой ИИ-агент*",
+    "sec": 1.6,
+    "bg": "v/W_winter.mp4"
+   },
+   {
+    "text": "Я его *не монтировала и не постила*",
+    "sec": 1.5,
+    "bg": "v/SD_cartoon.mp4"
+   },
+   {
+    "text": "За полчаса он собирает *десятки рилз*",
+    "sec": 1.5,
+    "bg": "v/W_champagne.mp4"
+   },
+   {
+    "text": "И выкладывает их *без меня*",
+    "sec": 1.4,
+    "bg": "gen/my/nadya_ny_street_red.jpg"
+   },
+   {
+    "text": "Как настроить такого агента, *пошагово в руководстве*",
+    "sec": 2.2,
+    "bg": "v/P_wbeach.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_150",
+  "music": "upbeat_inspiring.mp3",
+  "seed": 5,
+  "scenes": [
+   {
+    "text": "150 рилз в месяц. *Без монтажёра*",
+    "sec": 1.7,
+    "bg": "v/W_champagne.mp4"
+   },
+   {
+    "text": "Без команды. *Без ручного постинга*",
+    "sec": 1.5,
+    "bg": "v/MG_story.mp4"
+   },
+   {
+    "text": "Всё делает *ИИ-агент на Claude*",
+    "sec": 1.4,
+    "bg": "v/W_products.mp4"
+   },
+   {
+    "text": "А я в это время *с дочкой и клиентами*",
+    "sec": 1.5,
+    "bg": "gen/my/nadya_ny_porch_red.jpg"
+   },
+   {
+    "text": "Хочешь *так же?* Всё по шагам в руководстве",
+    "sec": 2.2,
+    "bg": "v/W_winter.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_lezhu",
+  "music": "california.mp3",
+  "seed": 7,
+  "scenes": [
+   {
+    "text": "Я лежу, а мой аккаунт *сам выкладывает рилз*",
+    "sec": 1.8,
+    "bg": "gen/my/bg_window.jpg"
+   },
+   {
+    "text": "Хуки, монтаж и подписи *делает ИИ-агент*",
+    "sec": 1.5,
+    "bg": "v/W_red.mp4"
+   },
+   {
+    "text": "Instagram, Threads, TikTok и YouTube *по расписанию*",
+    "sec": 1.6,
+    "bg": "v/SD_love.mp4"
+   },
+   {
+    "text": "Один раз настроила, *дальше он сам*",
+    "sec": 1.4,
+    "bg": "v/P_wjewel.mp4"
+   },
+   {
+    "text": "От регистрации до готовых рилз, *всё в руководстве*",
+    "sec": 2.2,
+    "bg": "gen/my/nadya_ny_green.jpg",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_smm_ruki",
+  "music": "adventure_uplifting.mp3",
+  "seed": 9,
+  "scenes": [
+   {
+    "text": "SMM-специалист, *хватит постить руками*",
+    "sec": 1.7,
+    "bg": "v/P_wjewel.mp4"
+   },
+   {
+    "text": "Рилз для клиентов агент соберёт *за полчаса*",
+    "sec": 1.6,
+    "bg": "v/MG_test.mp4"
+   },
+   {
+    "text": "И разложит по аккаунтам *по расписанию*",
+    "sec": 1.5,
+    "bg": "v/W_people.mp4"
+   },
+   {
+    "text": "А у тебя *время на стратегию*",
+    "sec": 1.3,
+    "bg": "gen/my/nadya_ny1.jpg"
+   },
+   {
+    "text": "Как подключить такого агента, *пошагово в руководстве*",
+    "sec": 2.2,
+    "bg": "v/W_candy.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_delo_postit",
+  "music": "inspirational_strings.mp3",
+  "seed": 11,
+  "scenes": [
+   {
+    "text": "Своё дело, а на соцсети *нет времени?*",
+    "sec": 1.6,
+    "bg": "v/P_wworlds.mp4"
+   },
+   {
+    "text": "Пока ты работаешь, *агент постит*",
+    "sec": 1.4,
+    "bg": "v/W_winter.mp4"
+   },
+   {
+    "text": "Рилз и карусели о продукте *каждый день*",
+    "sec": 1.5,
+    "bg": "gen/my/bg_market.jpg"
+   },
+   {
+    "text": "Без твоего участия. *Даже ночью*",
+    "sec": 1.4,
+    "bg": "v/W_champagne.mp4"
+   },
+   {
+    "text": "Как подключить своего ИИ-агента, *всё в руководстве*",
+    "sec": 2.2,
+    "bg": "gen/my/nadya_ny_street_red.jpg",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_na_rukah",
+  "music": "upbeat_inspiring.mp3",
+  "seed": 13,
+  "scenes": [
+   {
+    "text": "Ребёнок на руках, а рилз *выходят сами*",
+    "sec": 1.7,
+    "bg": "gen/my/nadya_ny_porch_red.jpg"
+   },
+   {
+    "text": "Их делает и выкладывает *мой ИИ-агент*",
+    "sec": 1.5,
+    "bg": "v/SD_love.mp4"
+   },
+   {
+    "text": "Мне не нужно сидеть в Instagram *целыми днями*",
+    "sec": 1.6,
+    "bg": "v/W_champagne.mp4"
+   },
+   {
+    "text": "Новые возможности, *разберётся даже бабушка*",
+    "sec": 1.5,
+    "bg": "gen/my/bg_cabin_night.jpg"
+   },
+   {
+    "text": "Всё по шагам и со всеми промптами *в руководстве*",
+    "sec": 2.2,
+    "bg": "v/P_wnobody.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_34sek",
+  "music": "fuzz_drifter.mp3",
+  "seed": 15,
+  "scenes": [
+   {
+    "text": "Один рилз *за 34 секунды*",
+    "sec": 1.5,
+    "bg": "v/W_products.mp4"
+   },
+   {
+    "text": "За полчаса *десятки рилз*",
+    "sec": 1.3,
+    "bg": "v/MG_story.mp4"
+   },
+   {
+    "text": "Монтирует и выкладывает *мой ИИ-агент*",
+    "sec": 1.5,
+    "bg": "v/W_red.mp4"
+   },
+   {
+    "text": "Пока я *работаю, отдыхаю или сплю*",
+    "sec": 1.5,
+    "bg": "gen/my/nadya_ny_green.jpg"
+   },
+   {
+    "text": "Как настроить такого агента, *пошагово в руководстве*",
+    "sec": 2.2,
+    "bg": "v/W_champagne.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_ne_delayu",
+  "music": "california.mp3",
+  "seed": 17,
+  "scenes": [
+   {
+    "text": "Рилз и карусели каждый день. *Я их не делаю*",
+    "sec": 1.8,
+    "bg": "v/P_wworlds.mp4"
+   },
+   {
+    "text": "Их собирает и выкладывает *ИИ-агент*",
+    "sec": 1.4,
+    "bg": "v/SD_cartoon.mp4",
+    "at": 1.0
+   },
+   {
+    "text": "Хуки, тексты, монтаж, *публикация*",
+    "sec": 1.4,
+    "bg": "v/W_people.mp4"
+   },
+   {
+    "text": "А я занимаюсь *своими делами*",
+    "sec": 1.4,
+    "bg": "gen/my/nadya_ny1.jpg"
+   },
+   {
+    "text": "Хочешь *такого помощника?* Всё в руководстве",
+    "sec": 2.2,
+    "bg": "gen/my/bg_forest_deer.jpg",
+    "cta": true
+   }
+  ]
+ }
+]
