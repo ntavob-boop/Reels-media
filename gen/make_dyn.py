@@ -19,8 +19,9 @@ BAND = (int(H * .54), int(H * .84))
 _r = np.arange(H, dtype=np.float32); _f = 110
 MASK = (np.clip((_r - (BAND[0] - _f)) / _f, 0, 1) * np.clip(((BAND[1] + _f) - _r) / _f, 0, 1))[:, None, None]
 def vlen(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
-def clip_frames(path, at, n):
-    p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{at:.2f}', '-i', path, '-frames:v', str(n), '-vf', f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
+def clip_frames(path, at, n, top=False):
+    vf = f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},crop={W}:{int(H*.53)}:0:0,scale=-2:{H}:flags=lanczos,crop={W}:{H},unsharp=5:5:0.6,fps={FPS}' if top else f'scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS}'
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{at:.2f}', '-i', path, '-frames:v', str(n), '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True).stdout
     a = np.frombuffer(p, np.uint8).reshape(-1, H, W, 3)
     while len(a) < n: a = np.concatenate([a, a[-1:]])
     return a[:n]
@@ -164,7 +165,7 @@ def run(v, out):
                           '-maxrate', '9M', '-bufsize', '18M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', f"{out}/{v['name']}.mp4"], stdin=subprocess.PIPE)
     for i, sc in enumerate(v['scenes']):
         n = int(round(sc['sec'] * FPS)); src = os.path.join(R, sc['bg']); video = src.endswith('.mp4')
-        frames = clip_frames(src, sc.get('at', r.uniform(.3, max(.3, vlen(src) - sc['sec'] - .3))), n) if video else photo_frames(src, n, seed + i)
+        frames = clip_frames(src, sc.get('at', r.uniform(.3, max(.3, vlen(src) - sc['sec'] - .3))), n, top=(STYLE == 'elegant')) if video else photo_frames(src, n, seed + i)
         layers = text_layers(sc); nw = len(layers); per = min((.1 if i == 0 else .08) if STYLE == 'pop' else .28, sc['sec'] * .4 / nw)
         for fi in range(n):
             t = fi / FPS; fr = frames[fi]

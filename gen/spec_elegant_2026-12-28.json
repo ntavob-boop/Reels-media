@@ -13,12 +13,12 @@
    {
     "text": "и монтаж *без меня*",
     "sec": 2.0,
-    "bg": "gen/my/bg_window.jpg"
+    "bg": "v/W_winter.mp4"
    },
    {
     "text": "хуки, подписи и публикация *тоже он*",
     "sec": 2.0,
-    "bg": "gen/my/bg_market.jpg"
+    "bg": "v/W_champagne.mp4"
    },
    {
     "text": "а я в это время *отдыхаю*",
@@ -42,17 +42,17 @@
    {
     "text": "Вы вообще понимаете, что происходит? *60 рилз за час*",
     "sec": 2.0,
-    "bg": "gen/my/bg_forest_deer.jpg"
+    "bg": "v/W_red.mp4"
    },
    {
     "text": "мои рилз монтирует *ИИ-агент*",
     "sec": 2.0,
-    "bg": "gen/my/nadya_ny_green.jpg"
+    "bg": "v/W_people.mp4"
    },
    {
     "text": "*без монтажёра*",
     "sec": 1.8,
-    "bg": "gen/my/bg_window.jpg"
+    "bg": "v/W_products.mp4"
    },
    {
     "text": "и сам их *выкладывает*",
@@ -76,17 +76,17 @@
    {
     "text": "*60 рилз за час*, 150 в месяц",
     "sec": 2.0,
-    "bg": "gen/my/bg_market.jpg"
+    "bg": "v/MG_story.mp4"
    },
    {
     "text": "без монтажёра. *Без команды*",
     "sec": 2.0,
-    "bg": "gen/my/nadya_ny_porch_red.jpg"
+    "bg": "v/P_wjewel.mp4"
    },
    {
     "text": "с помощью *Claude*",
     "sec": 1.8,
-    "bg": "gen/my/bg_cabin_night.jpg"
+    "bg": "v/P_wworlds.mp4"
    },
    {
     "text": "пока я с дочкой *и клиентами*",
@@ -115,12 +115,12 @@
    {
     "text": "их собирает *ИИ-агент*",
     "sec": 1.9,
-    "bg": "gen/my/bg_window.jpg"
+    "bg": "v/W_candy.mp4"
    },
    {
     "text": "*без команды*",
     "sec": 1.8,
-    "bg": "gen/my/bg_forest_deer.jpg"
+    "bg": "v/W_winter.mp4"
    },
    {
     "text": "пока я *отдыхаю*",
@@ -144,17 +144,17 @@
    {
     "text": "*60 рилз за час* руками? Это сложно",
     "sec": 2.0,
-    "bg": "gen/my/bg_window.jpg"
+    "bg": "v/W_champagne.mp4"
    },
    {
     "text": "*ещё сложнее* всё это выкладывать",
     "sec": 2.3,
-    "bg": "gen/my/bg_cabin_night.jpg"
+    "bg": "v/W_red.mp4"
    },
    {
     "text": "*а можно* отдать всё ИИ-агенту",
     "sec": 2.2,
-    "bg": "gen/my/nadya_ny1.jpg"
+    "bg": "v/W_people.mp4"
    },
    {
     "text": "как его подключить, *пошагово*",
@@ -173,17 +173,17 @@
    {
     "text": "Конец декабря, а агент делает *60 рилз за час*",
     "sec": 2.0,
-    "bg": "gen/my/bg_forest_deer.jpg"
+    "bg": "v/W_products.mp4"
    },
    {
     "text": "их делает и выкладывает *мой ИИ-агент*",
     "sec": 2.1,
-    "bg": "gen/my/bg_market.jpg"
+    "bg": "v/MG_story.mp4"
    },
    {
     "text": "*без моего участия*",
     "sec": 1.8,
-    "bg": "gen/my/bg_window.jpg"
+    "bg": "v/P_wjewel.mp4"
    },
    {
     "text": "а я *отдыхаю с дочкой*",
