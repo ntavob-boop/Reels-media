@@ -100,7 +100,7 @@ def pop_layers(sc):
         full = full.rotate(sc.get('tilt', -2.5), resample=Image.BICUBIC, center=((x0 + x1) / 2, (y0 + y1) / 2))
         out.append(np.array(full).astype(np.float32))
     return out
-FS = f'{os.path.dirname(os.path.abspath(__file__))}/fonts/marck-script-400.ttf'; FP = f'{os.path.dirname(os.path.abspath(__file__))}/fonts/playfair-display-500.ttf'
+FS = f'{os.path.dirname(os.path.abspath(__file__))}/fonts/manrope-600-normal.ttf'; FP = f'{os.path.dirname(os.path.abspath(__file__))}/fonts/playfair-display-500.ttf'
 STYLE = 'pop'
 def elegant_layers(sc):
     from PIL import ImageFont, ImageFilter
@@ -110,7 +110,7 @@ def elegant_layers(sc):
         else: segs.append(([w], a))
     maxw = W - 150; lines = []
     for words, a in segs:
-        sz = 132 if a else 88; font = FP if a else FS
+        sz = 128 if a else 62; font = FP if a else FS
         while True:
             f = ImageFont.truetype(font, sz); sp = f.getlength(' '); cur = [[]]
             for w in words:
@@ -131,9 +131,9 @@ def elegant_layers(sc):
             col = (250, 246, 238) if a else (240, 222, 190)
             d.text((x + 2, y1 + 3), t, font=f, fill=(0, 0, 0, 120)); d.text((x, y1), t, font=f, fill=col)
         if sc.get('cta') and k == len(pos):
-            cf = ImageFont.truetype(FS, 62); tt = 'ссылка в профиле'; bw = cf.getlength(tt) + 140; by = yy + 40
+            cf = ImageFont.truetype(FS, 46); tt = 'Ссылка в профиле'; bw = cf.getlength(tt) + 140; by = yy + 40
             d.rounded_rectangle(((W - bw) / 2, by, (W + bw) / 2, by + 104), 52, outline=(240, 222, 190), width=3)
-            d.text(((W - bw) / 2 + 40, by + 14), tt, font=cf, fill=(250, 246, 238)); e = fx.emoji('👆', 54); im.paste(e, (int((W + bw) / 2 - 95), int(by + 24)), e)
+            d.text(((W - bw) / 2 + 42, by + 24), tt, font=cf, fill=(250, 246, 238)); e = fx.emoji('👆', 54); im.paste(e, (int((W + bw) / 2 - 95), int(by + 24)), e)
         out.append(np.array(im).astype(np.float32))
     return out
 def text_layers(sc):
@@ -165,7 +165,7 @@ def run(v, out):
     for i, sc in enumerate(v['scenes']):
         n = int(round(sc['sec'] * FPS)); src = os.path.join(R, sc['bg']); video = src.endswith('.mp4')
         frames = clip_frames(src, sc.get('at', r.uniform(.3, max(.3, vlen(src) - sc['sec'] - .3))), n) if video else photo_frames(src, n, seed + i)
-        layers = text_layers(sc); nw = len(layers); per = min((.14 if i == 0 else .09) if STYLE == 'pop' else .35, sc['sec'] * .45 / nw)
+        layers = text_layers(sc); nw = len(layers); per = min((.1 if i == 0 else .08) if STYLE == 'pop' else .28, sc['sec'] * .4 / nw)
         for fi in range(n):
             t = fi / FPS; fr = frames[fi]
             if t < .3: fr = zoom(fr, 1 + .06 * (1 - fx.ease(t / .3)))
