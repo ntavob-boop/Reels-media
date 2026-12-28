@@ -1,5 +1,283 @@
 [
  {
+  "name": "AL1228_shok",
+  "music": "upbeat_inspiring.mp3",
+  "seed": 21,
+  "scenes": [
+   {
+    "text": "Я в шоке, что вытворяет *мой ИИ-агент*",
+    "sec": 1.7,
+    "bg": "v/W_winter.mp4"
+   },
+   {
+    "text": "60 рилз за час. *Монтаж без меня*",
+    "sec": 1.5,
+    "bg": "v/MG_story.mp4"
+   },
+   {
+    "text": "Хуки, подписи и публикация *тоже на нём*",
+    "sec": 1.5,
+    "bg": "v/W_red.mp4"
+   },
+   {
+    "text": "А я в это время *просто лежу*",
+    "sec": 1.4,
+    "bg": "gen/my/bg_window.jpg"
+   },
+   {
+    "text": "Как настроить такого агента, *пошагово в руководстве*",
+    "sec": 2.2,
+    "bg": "v/P_wjewel.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_60chas",
+  "music": "fuzz_drifter.mp3",
+  "seed": 22,
+  "scenes": [
+   {
+    "text": "60 рилз за час. *Без монтажёра. Без команды*",
+    "sec": 1.8,
+    "bg": "v/W_champagne.mp4"
+   },
+   {
+    "text": "Один рилз *меньше чем за минуту*",
+    "sec": 1.4,
+    "bg": "v/SD_cartoon.mp4",
+    "at": 0.5
+   },
+   {
+    "text": "Выкладывает по расписанию *в 4 соцсети*",
+    "sec": 1.5,
+    "bg": "v/W_people.mp4"
+   },
+   {
+    "text": "Всё это *с помощью Claude*",
+    "sec": 1.3,
+    "bg": "gen/my/nadya_ny_green.jpg"
+   },
+   {
+    "text": "Хочешь *так же?* Всё по шагам в руководстве",
+    "sec": 2.2,
+    "bg": "v/P_wworlds.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_prosto_lezhu",
+  "music": "california.mp3",
+  "seed": 23,
+  "scenes": [
+   {
+    "text": "Я просто лежу, *а рилз монтируются*",
+    "sec": 1.7,
+    "bg": "gen/my/bg_cabin_night.jpg"
+   },
+   {
+    "text": "30 рилз *за полчаса*",
+    "sec": 1.3,
+    "bg": "v/W_products.mp4"
+   },
+   {
+    "text": "И сами выходят *по расписанию*",
+    "sec": 1.4,
+    "bg": "v/SD_love.mp4",
+    "at": 3.0
+   },
+   {
+    "text": "Пока я *с дочкой*",
+    "sec": 1.3,
+    "bg": "gen/my/nadya_ny_porch_red.jpg"
+   },
+   {
+    "text": "От регистрации до готовых рилз, *всё в руководстве*",
+    "sec": 2.2,
+    "bg": "v/W_winter.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_5zadach",
+  "music": "adventure_uplifting.mp3",
+  "seed": 24,
+  "scenes": [
+   {
+    "text": "5 задач, которые *ИИ-агент делает за меня*",
+    "sec": 1.7,
+    "bg": "gen/my/nadya_ny1.jpg"
+   },
+   {
+    "text": "1. Пишет *хуки*",
+    "sec": 1.0,
+    "bg": "v/W_red.mp4"
+   },
+   {
+    "text": "2. Монтирует *рилз*",
+    "sec": 1.0,
+    "bg": "v/MG_test.mp4"
+   },
+   {
+    "text": "3. Делает *карусели*",
+    "sec": 1.0,
+    "bg": "v/W_champagne.mp4"
+   },
+   {
+    "text": "4. Пишет *подписи*",
+    "sec": 1.0,
+    "bg": "v/P_wbeach.mp4"
+   },
+   {
+    "text": "5. Выкладывает *по расписанию*",
+    "sec": 1.1,
+    "bg": "v/W_people.mp4"
+   },
+   {
+    "text": "Как его подключить, *пошагово в руководстве*",
+    "sec": 2.1,
+    "bg": "gen/my/bg_market.jpg",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_ponimaete",
+  "music": "inspirational_strings.mp3",
+  "seed": 25,
+  "scenes": [
+   {
+    "text": "Вы вообще понимаете, *что происходит?*",
+    "sec": 1.6,
+    "bg": "v/MG_story.mp4",
+    "at": 4.0
+   },
+   {
+    "text": "Мои рилз монтирует *ИИ-агент*",
+    "sec": 1.4,
+    "bg": "v/W_winter.mp4"
+   },
+   {
+    "text": "30 штук *за полчаса*",
+    "sec": 1.3,
+    "bg": "v/W_products.mp4"
+   },
+   {
+    "text": "И сам их *выкладывает*",
+    "sec": 1.3,
+    "bg": "gen/my/nadya_ny_street_red.jpg"
+   },
+   {
+    "text": "Новая реальность. *Всё по шагам в руководстве*",
+    "sec": 2.2,
+    "bg": "v/P_wnobody.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_smm60",
+  "music": "upbeat_inspiring.mp3",
+  "seed": 26,
+  "scenes": [
+   {
+    "text": "SMM-специалист, *60 рилз для клиента за час*",
+    "sec": 1.8,
+    "bg": "v/W_people.mp4"
+   },
+   {
+    "text": "Без монтажа *вручную*",
+    "sec": 1.2,
+    "bg": "v/SD_love.mp4"
+   },
+   {
+    "text": "И постинг по расписанию *во все аккаунты*",
+    "sec": 1.5,
+    "bg": "v/W_champagne.mp4"
+   },
+   {
+    "text": "А у тебя *время на клиентов*",
+    "sec": 1.3,
+    "bg": "gen/my/nadya_ny_green.jpg"
+   },
+   {
+    "text": "Как подключить такого агента, *пошагово в руководстве*",
+    "sec": 2.2,
+    "bg": "v/MG_test.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_vecher",
+  "music": "california.mp3",
+  "seed": 27,
+  "scenes": [
+   {
+    "text": "Рилз на месяц вперёд *за один вечер*",
+    "sec": 1.7,
+    "bg": "v/P_wworlds.mp4"
+   },
+   {
+    "text": "Монтирует *ИИ-агент*",
+    "sec": 1.2,
+    "bg": "v/W_red.mp4"
+   },
+   {
+    "text": "Выкладывает *тоже он*",
+    "sec": 1.2,
+    "bg": "v/SD_cartoon.mp4",
+    "at": 0.5
+   },
+   {
+    "text": "Без монтажёра. *Без команды*",
+    "sec": 1.3,
+    "bg": "gen/my/nadya_ny_porch_red.jpg"
+   },
+   {
+    "text": "Хочешь *такого помощника?* Всё в руководстве",
+    "sec": 2.2,
+    "bg": "v/W_winter.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1228_iz_generaciy",
+  "music": "fuzz_drifter.mp3",
+  "seed": 28,
+  "scenes": [
+   {
+    "text": "Новая реальность: *рилз без ручного монтажа*",
+    "sec": 1.7,
+    "bg": "v/W_red.mp4"
+   },
+   {
+    "text": "Агент собирает их *из моих генераций*",
+    "sec": 1.5,
+    "bg": "v/MG_story.mp4"
+   },
+   {
+    "text": "60 рилз *за час*",
+    "sec": 1.2,
+    "bg": "v/W_products.mp4"
+   },
+   {
+    "text": "И выкладывает, *пока я сплю*",
+    "sec": 1.4,
+    "bg": "gen/my/bg_forest_deer.jpg"
+   },
+   {
+    "text": "Как настроить такого агента, *пошагово в руководстве*",
+    "sec": 2.2,
+    "bg": "v/P_wjewel.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
   "name": "AL1228_vylozhil",
   "music": "fuzz_drifter.mp3",
   "seed": 3,
@@ -15,7 +293,7 @@
     "bg": "v/SD_cartoon.mp4"
    },
    {
-    "text": "За полчаса он собирает *десятки рилз*",
+    "text": "За полчаса он монтирует *30 рилз*",
     "sec": 1.5,
     "bg": "v/W_champagne.mp4"
    },
@@ -208,7 +486,7 @@
     "bg": "v/W_products.mp4"
    },
    {
-    "text": "За полчаса *десятки рилз*",
+    "text": "За час *60 рилз*",
     "sec": 1.3,
     "bg": "v/MG_story.mp4"
    },

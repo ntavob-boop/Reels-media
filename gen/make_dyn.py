@@ -10,8 +10,8 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import make_fx as fx
 D = fx.D; R = os.path.normpath(os.path.join(D, '..')); W, H, FPS = 1080, 1920, 30
-BAND = (int(H * .50), int(H * .86))
-_r = np.arange(H, dtype=np.float32); _f = 140
+BAND = (int(H * .54), int(H * .84))
+_r = np.arange(H, dtype=np.float32); _f = 110
 MASK = (np.clip((_r - (BAND[0] - _f)) / _f, 0, 1) * np.clip(((BAND[1] + _f) - _r) / _f, 0, 1))[:, None, None]
 def vlen(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
 def clip_frames(path, at, n):
@@ -27,23 +27,29 @@ def photo_frames(path, n, seed):
         out.append(cv2.resize(im[y:y + ch, x:x + cw], (W, H)))
     return np.array(out)
 def grade(a, video):
-    a = a.astype(np.float32) * .72
+    a = a.astype(np.float32) * .93
     if video:
-        bl = cv2.GaussianBlur(a, (0, 0), 30) * .62
+        bl = cv2.GaussianBlur(a, (0, 0), 22) * .82
         a = a * (1 - MASK) + bl * MASK
-    g = (np.linspace(0, 1, H) ** 2 * 70)[:, None, None]; a -= g
+    g = (np.linspace(0, 1, H) ** 3 * 30)[:, None, None]; a -= g
     return np.clip(a, 0, 255)
+def shadow(l):
+    al = cv2.GaussianBlur(l[..., 3], (0, 0), 14) * .85; al2 = cv2.GaussianBlur(l[..., 3], (0, 0), 4) * .9
+    sh = np.maximum(al, al2); out = np.zeros_like(l); a = l[..., 3:4] / 255
+    out[..., :3] = l[..., :3] * a; out[..., 3] = np.clip(l[..., 3] + sh * (1 - a[..., 0]), 0, 255)
+    with np.errstate(invalid='ignore', divide='ignore'): out[..., :3] = np.nan_to_num(out[..., :3] / (out[..., 3:4] / 255))
+    return out
 def text_layers(sc):
-    tk = fx.toks(sc['text']); f, L = fx.fit(tk, fx.FU, 'Black', W - 140, 5, 96 if not sc.get('cta') else 80)
+    tk = fx.toks(sc['text']); f, L = fx.fit(tk, fx.FU, 'Black', W - 140, 5, sc.get('size', 96 if not sc.get('cta') else 80))
     bh = fx.text_block_h(L, f); y0 = (BAND[0] + BAND[1]) / 2 - bh / 2 - (60 if sc.get('cta') else 0)
     layers = []
     for k in range(1, len(tk) + 1):
-        im = Image.new('RGBA', (W, H)); fx.draw_text(im, L, f, y0, fx.WHITE, fx.GOLD, shown=k, glow=8); layers.append(np.array(im).astype(np.float32))
+        im = Image.new('RGBA', (W, H)); fx.draw_text(im, L, f, y0, fx.WHITE, fx.GOLD, shown=k); layers.append(shadow(np.array(im).astype(np.float32)))
     if sc.get('cta'):
         im = Image.fromarray(layers[-1].astype(np.uint8)); d = ImageDraw.Draw(im)
         cta = 'Ссылка в профиле 👆'; cf = fx.font(fx.FU, 50, 'Bold'); cw = cf.getlength('Ссылка в профиле') + 150; yb = int(y0 + bh + 50)
         d.rounded_rectangle(((W - cw) / 2, yb, (W + cw) / 2, yb + 112), 56, fill=fx.GOLD); fx.draw_text(im, [[(w, False) for w in cta.split()]], cf, yb + 22, fx.INK, fx.INK)
-        layers[-1] = np.array(im).astype(np.float32)
+        layers[-1] = shadow(np.array(im).astype(np.float32))
     return layers
 def comp(bg, lay):
     a = lay[..., 3:4] / 255; return bg * (1 - a) + lay[..., :3] * a
