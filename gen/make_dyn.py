@@ -60,20 +60,18 @@ def pop_layers(sc):
     c1, c2 = PAL; x0, y0, x1, y1 = CARD
     cw, chh = x1 - x0, y1 - y0
     tk = []
-    for w, a in fx.toks(sc['text']):
-        if a and tk and tk[-1][1]: tk[-1] = (tk[-1][0] + ' ' + w.upper(), True)
-        else: tk.append((w.upper(), a))
+    for w, a in fx.toks(sc['text']): tk.append((w.upper(), a))
     size = sc.get('size', 80 if not sc.get('cta') else 64)
     def lay(sz):
         f = ImageFont.truetype(FD, sz); sp = f.getlength(' ') * 1.1; pad = sz * .22; lines = [[]]; maxw = cw - 110
         for w, a in tk:
-            ww = f.getlength(w) + (2 * pad if a else 0); cur = sum(x[2] for x in lines[-1]) + sp * len(lines[-1])
-            if lines[-1] and cur + ww > maxw: lines.append([])
+            ww = f.getlength(w); cur = sum(x[2] for x in lines[-1]) + sp * len(lines[-1])
+            if lines[-1] and cur + ww + (2 * pad if a else 0) > maxw: lines.append([])
             lines[-1].append((w, a, ww))
         return f, lines, sp, pad
     while True:
         f, lines, sp, pad = lay(size)
-        if (len(lines) <= (4 if not sc.get('cta') else 3) and all(sum(x[2] for x in l) + sp * (len(l) - 1) <= cw - 110 for l in lines)) or size < 40: break
+        if (len(lines) <= (4 if not sc.get('cta') else 3) and all(sum(x[2] for x in l) + sp * (len(l) - 1) + 2 * pad * sum(1 for j, x in enumerate(l) if x[1] and (j == 0 or not l[j - 1][1])) <= cw - 110 for l in lines)) or size < 40: break
         size -= 4
     lh = int(size * 1.5); th = lh * len(lines) + (130 if sc.get('cta') else 0)
     if sc.get('_clean'):
@@ -87,15 +85,31 @@ def pop_layers(sc):
     for k in range(1, n + 1):
         card = base.copy(); d = ImageDraw.Draw(card); c = 0
         for i, l in enumerate(lines):
-            tw = sum(x[2] for x in l) + sp * (len(l) - 1); x = (cw - tw) / 2; y = ty + i * lh
-            for w, a, ww in l:
+            tw = sum(x[2] for x in l) + sp * (len(l) - 1) + sum(2 * pad for j, x in enumerate(l) if x[1] and (j == 0 or not l[j - 1][1]))
+            x = (cw - tw) / 2; y = ty + i * lh; bb = f.getbbox('ЁЙ'); bt = f.getbbox('А')[3]
+            # pills for runs of accent words
+            j = 0; xs = []
+            xx = x
+            for jj, (w, a, ww) in enumerate(l):
+                if a and (jj == 0 or not l[jj - 1][1]): xx += pad
+                xs.append(xx); xx += ww
+                if a and (jj == len(l) - 1 or not l[jj + 1][1]): xx += pad
+                xx += sp
+            jj = 0
+            while jj < len(l):
+                if l[jj][1]:
+                    st = jj
+                    while jj + 1 < len(l) and l[jj + 1][1]: jj += 1
+                    vis = [q for q in range(st, jj + 1) if c + q < k]
+                    if vis:
+                        e = vis[-1]; d.rounded_rectangle((xs[st] - pad, y + bb[1] - size * .2, xs[e] + l[e][2] + pad, y + bt + size * .2), int(size * .2), fill=(255, 255, 255, 255))
+                jj += 1
+            for jj, (w, a, ww) in enumerate(l):
                 if c < k:
-                    if a:
-                        bb = f.getbbox('ЁЙ'); d.rounded_rectangle((x, y + bb[1] - size * .2, x + ww, y + f.getbbox('А')[3] + size * .2), int(size * .2), fill=(255, 255, 255, 255))
-                        d.text((x + pad, y), w, font=f, fill=c1)
+                    if a: d.text((xs[jj], y), w, font=f, fill=c1)
                     else:
-                        d.text((x + 3, y + 4), w, font=f, fill=(0, 0, 0, 70)); d.text((x, y), w, font=f, fill=(255, 255, 255))
-                x += ww + sp; c += 1
+                        d.text((xs[jj] + 3, y + 4), w, font=f, fill=(0, 0, 0, 70)); d.text((xs[jj], y), w, font=f, fill=(255, 255, 255))
+                c += 1
         if sc.get('cta') and k == n:
             cf = ImageFont.truetype(FR, 46); t = 'Ссылка в профиле'; bw = cf.getlength(t) + 150; by = ty + lh * len(lines) + 30
             d.rounded_rectangle(((cw - bw) / 2, by, (cw + bw) / 2, by + 100), 50, fill=(255, 255, 255))
