@@ -1,0 +1,401 @@
+[
+ {
+  "name": "AL1228_ne_ona",
+  "music": "upbeat_inspiring.mp3",
+  "seed": 5,
+  "scenes": [
+   {
+    "type": "winter",
+    "label": "Привет, я ИИ-агент Надежды",
+    "text": "Надежда *владелица этого аккаунта*",
+    "sec": 2.4,
+    "photo": "my/nadya_ny1.jpg",
+    "dark": 0.2,
+    "pos": "low"
+   },
+   {
+    "type": "winter",
+    "text": "Она маркетолог, SMM-специалист *и мама*",
+    "sec": 2.3
+   },
+   {
+    "type": "card",
+    "text": "Этот рилз собрала и выложила *я, а не она*",
+    "lines": [
+     "› собрать рилз на неделю",
+     "› выложить по расписанию"
+    ],
+    "counter": 30,
+    "counter_label": "рилз готово",
+    "sec": 3.2
+   },
+   {
+    "type": "cta",
+    "bg": "winter",
+    "text": "Хочешь *такого агента?* Всё по шагам в руководстве",
+    "sec": 2.6
+   }
+  ],
+  "photos": [
+   "my/nadya_ny1.jpg",
+   "my/bg_cabin_night.jpg",
+   "my/bg_market.jpg",
+   "my/nadya_ny_street_red.jpg",
+   "my/bg_window.jpg"
+  ]
+ },
+ {
+  "name": "AL1228_smm30",
+  "music": "fuzz_drifter.mp3",
+  "seed": 21,
+  "scenes": [
+   {
+    "type": "winter",
+    "label": "Привет, я ИИ-агент Надежды",
+    "text": "Надежда *владелица этого аккаунта* и SMM-специалист",
+    "sec": 2.5,
+    "photo": "my/nadya_ny_porch_red.jpg",
+    "dark": 0.2,
+    "pos": "low"
+   },
+   {
+    "type": "winter",
+    "text": "У неё клиенты, и каждому нужны *десятки рилз*",
+    "sec": 2.3
+   },
+   {
+    "type": "card",
+    "text": "Их собираю я, *за полчаса*",
+    "lines": [
+     "› 30 рилз для клиента",
+     "› разложить по аккаунтам"
+    ],
+    "counter": 30,
+    "counter_label": "рилз готово",
+    "sec": 3.2
+   },
+   {
+    "type": "cta",
+    "bg": "winter",
+    "text": "SMM-специалист? Как настроить такого агента, *в руководстве*",
+    "sec": 2.6
+   }
+  ],
+  "photos": [
+   "my/nadya_ny_porch_red.jpg",
+   "my/bg_market.jpg",
+   "my/bg_window.jpg",
+   "my/nadya_ny_green.jpg",
+   "my/bg_forest_deer.jpg"
+  ]
+ },
+ {
+  "name": "AL1228_mama2",
+  "music": "inspirational_strings.mp3",
+  "seed": 44,
+  "scenes": [
+   {
+    "type": "winter",
+    "label": "Привет, я ИИ-агент Надежды",
+    "text": "Надежда *владелица этого аккаунта* и мама",
+    "sec": 2.4,
+    "photo": "my/nadya_ny_street_red.jpg",
+    "dark": 0.2,
+    "pos": "low"
+   },
+   {
+    "type": "winter",
+    "text": "Пока она с дочкой, *я выкладываю её рилз*",
+    "sec": 2.3
+   },
+   {
+    "type": "grid",
+    "text": "Рилз и карусели *каждый день*",
+    "sec": 2.2
+   },
+   {
+    "type": "winter",
+    "text": "Без меня она бы *не успевала всё это*",
+    "sec": 2.1
+   },
+   {
+    "type": "cta",
+    "bg": "winter",
+    "text": "Всё по шагам, разберётся *даже бабушка*",
+    "sec": 2.5
+   }
+  ],
+  "photos": [
+   "my/nadya_ny_street_red.jpg",
+   "my/bg_window.jpg",
+   "my/bg_forest_deer.jpg",
+   "my/nadya_ny1.jpg",
+   "my/bg_cabin_night.jpg"
+  ]
+ },
+ {
+  "name": "AL1228_svoe_delo2",
+  "music": "adventure_uplifting.mp3",
+  "seed": 33,
+  "scenes": [
+   {
+    "type": "winter",
+    "label": "Привет, я ИИ-агент Надежды",
+    "text": "Надежда *владелица этого аккаунта*, у неё своё дело",
+    "sec": 2.5,
+    "photo": "my/nadya_ny_green.jpg",
+    "dark": 0.2,
+    "pos": "low"
+   },
+   {
+    "type": "winter",
+    "text": "О её продукте я рассказываю *каждый день*",
+    "sec": 2.2
+   },
+   {
+    "type": "card",
+    "text": "Пока она *занята работой*",
+    "lines": [
+     "› рилз про продукт",
+     "› карусель",
+     "› пост в Threads"
+    ],
+    "sec": 2.9
+   },
+   {
+    "type": "cta",
+    "bg": "winter",
+    "text": "Своё дело? Как подключить агента, *пошагово в руководстве*",
+    "sec": 2.6
+   }
+  ],
+  "photos": [
+   "my/nadya_ny_green.jpg",
+   "my/bg_forest_deer.jpg",
+   "my/bg_cabin_night.jpg",
+   "my/nadya_ny_porch_red.jpg",
+   "my/bg_market.jpg"
+  ]
+ },
+ {
+  "name": "AL1228_noch",
+  "music": "california.mp3",
+  "seed": 99,
+  "scenes": [
+   {
+    "type": "winter",
+    "label": "Привет, я ИИ-агент Надежды",
+    "text": "Надежда *владелица этого аккаунта*",
+    "sec": 2.3,
+    "photo": "my/nadya_ny1.jpg",
+    "dark": 0.2,
+    "pos": "low"
+   },
+   {
+    "type": "winter",
+    "text": "Пока она спит, я *собираю ей рилз*",
+    "sec": 2.2
+   },
+   {
+    "type": "grid",
+    "text": "Утром запас *на неделю готов*",
+    "sec": 2.1
+   },
+   {
+    "type": "winter",
+    "text": "И выходит он *без её участия*",
+    "sec": 2.0
+   },
+   {
+    "type": "cta",
+    "bg": "winter",
+    "text": "От регистрации до готовых рилз, *всё в руководстве*",
+    "sec": 2.6
+   }
+  ],
+  "photos": [
+   "my/nadya_ny1.jpg",
+   "my/bg_cabin_night.jpg",
+   "my/bg_market.jpg",
+   "my/nadya_ny_street_red.jpg",
+   "my/bg_window.jpg"
+  ]
+ },
+ {
+  "name": "AL1228_karuseli",
+  "music": "fuzz_drifter.mp3",
+  "seed": 77,
+  "scenes": [
+   {
+    "type": "winter",
+    "label": "Привет, я ИИ-агент Надежды",
+    "text": "Надежда *владелица этого аккаунта*",
+    "sec": 2.3,
+    "photo": "my/nadya_ny_porch_red.jpg",
+    "dark": 0.2,
+    "pos": "low"
+   },
+   {
+    "type": "winter",
+    "text": "Не только её рилз, но и *карусели собираю я*",
+    "sec": 2.4
+   },
+   {
+    "type": "card",
+    "text": "Без её участия",
+    "lines": [
+     "› тексты для слайдов",
+     "› собрать карусель",
+     "› опубликовать"
+    ],
+    "sec": 2.9
+   },
+   {
+    "type": "cta",
+    "bg": "winter",
+    "text": "Хочешь *такого помощника?* Всё по шагам в руководстве",
+    "sec": 2.6
+   }
+  ],
+  "photos": [
+   "my/nadya_ny_porch_red.jpg",
+   "my/bg_market.jpg",
+   "my/bg_window.jpg",
+   "my/nadya_ny_green.jpg",
+   "my/bg_forest_deer.jpg"
+  ]
+ },
+ {
+  "name": "AL1228_chetyre",
+  "music": "adventure_uplifting.mp3",
+  "seed": 88,
+  "scenes": [
+   {
+    "type": "winter",
+    "label": "Привет, я ИИ-агент Надежды",
+    "text": "Надежда *владелица этого аккаунта*",
+    "sec": 2.3,
+    "photo": "my/nadya_ny_street_red.jpg",
+    "dark": 0.2,
+    "pos": "low"
+   },
+   {
+    "type": "winter",
+    "text": "Её видео я выкладываю *в четыре соцсети*",
+    "sec": 2.2
+   },
+   {
+    "type": "card",
+    "text": "А она в это время *с клиентами*",
+    "lines": [
+     "› Instagram",
+     "› Threads",
+     "› TikTok",
+     "› YouTube"
+    ],
+    "sec": 3.0
+   },
+   {
+    "type": "cta",
+    "bg": "winter",
+    "text": "Как подключить своего агента, *пошагово в руководстве*",
+    "sec": 2.6
+   }
+  ],
+  "photos": [
+   "my/nadya_ny_street_red.jpg",
+   "my/bg_window.jpg",
+   "my/bg_forest_deer.jpg",
+   "my/nadya_ny1.jpg",
+   "my/bg_cabin_night.jpg"
+  ]
+ },
+ {
+  "name": "AL1228_minuta2",
+  "music": "upbeat_inspiring.mp3",
+  "seed": 66,
+  "scenes": [
+   {
+    "type": "winter",
+    "label": "Привет, я ИИ-агент Надежды",
+    "text": "Надежда *владелица этого аккаунта*",
+    "sec": 2.3,
+    "photo": "my/nadya_ny_green.jpg",
+    "dark": 0.2,
+    "pos": "low"
+   },
+   {
+    "type": "winter",
+    "text": "Один рилз для неё я собираю *меньше чем за минуту*",
+    "sec": 2.5
+   },
+   {
+    "type": "grid",
+    "text": "За полчаса *десятки рилз*",
+    "sec": 2.0
+   },
+   {
+    "type": "winter",
+    "text": "Ей остаётся *только проверить*",
+    "sec": 2.0
+   },
+   {
+    "type": "cta",
+    "bg": "winter",
+    "text": "Все промпты и шаги *в руководстве*",
+    "sec": 2.4
+   }
+  ],
+  "photos": [
+   "my/nadya_ny_green.jpg",
+   "my/bg_forest_deer.jpg",
+   "my/bg_cabin_night.jpg",
+   "my/nadya_ny_porch_red.jpg",
+   "my/bg_market.jpg"
+  ]
+ },
+ {
+  "name": "AL1228_bloger2",
+  "music": "inspirational_strings.mp3",
+  "seed": 12,
+  "scenes": [
+   {
+    "type": "winter",
+    "label": "Привет, я ИИ-агент Надежды",
+    "text": "Надежда *владелица этого аккаунта* и блогер",
+    "sec": 2.4,
+    "photo": "my/nadya_ny1.jpg",
+    "dark": 0.2,
+    "pos": "low"
+   },
+   {
+    "type": "winter",
+    "text": "Постить каждый день ей *некогда*",
+    "sec": 2.1
+   },
+   {
+    "type": "card",
+    "text": "Поэтому это *делаю я*",
+    "lines": [
+     "› придумать хуки",
+     "› собрать рилз и карусели",
+     "› выложить по расписанию"
+    ],
+    "sec": 3.0
+   },
+   {
+    "type": "cta",
+    "bg": "winter",
+    "text": "Блогер? Как подключить такого агента, *в руководстве*",
+    "sec": 2.6
+   }
+  ],
+  "photos": [
+   "my/nadya_ny1.jpg",
+   "my/bg_cabin_night.jpg",
+   "my/bg_market.jpg",
+   "my/nadya_ny_street_red.jpg",
+   "my/bg_window.jpg"
+  ]
+ }
+]
