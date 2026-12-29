@@ -35,7 +35,8 @@
   "name": "AG03",
   "text": "Мамы со своим делом, я вас понимаю как никто: дочка на руках, клиенты пишут, а Instagram ждёт новый рилз. Я сдалась и подключила себе ИИ-агента, теперь посты выходят сами, пока я укладываю ребёнка спать 🤍\n\n#MomThreads",
   "tag": "#MomThreads",
-  "posted": false
+  "posted": false,
+  "last_error": "Threads write action failed: The requested resource does not exist (2026-12-29T22:16:16+03:00)"
  },
  {
   "name": "AG04",
