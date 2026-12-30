@@ -1,0 +1,387 @@
+[
+ {
+  "name": "AL1230_shok_vse",
+  "music": "upbeat_inspiring.mp3",
+  "seed": 80,
+  "scenes": [
+   {
+    "text": "Я в шоке, что делает мой ИИ-агент: *60 рилз за час*",
+    "sec": 2.0,
+    "bg": "gen/my/vid03.mp4"
+   },
+   {
+    "text": "Хуки и подписи *пишет сам*",
+    "sec": 1.6,
+    "bg": "gen/my/vid04.mp4"
+   },
+   {
+    "text": "Собирает рилз *из моих фото*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny1.jpg"
+   },
+   {
+    "text": "Раскладывает по дням *на месяц вперёд*",
+    "sec": 1.6,
+    "bg": "gen/my/vid05.mp4"
+   },
+   {
+    "text": "И сам постит в *Instagram, Threads, TikTok, YouTube*",
+    "sec": 1.6,
+    "bg": "gen/my/ph_blonde1.jpg"
+   },
+   {
+    "text": "Как подключить такого агента, *пошагово в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid16.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1230_e_vidish",
+  "style": "elegant",
+  "music": "california.mp3",
+  "seed": 81,
+  "scenes": [
+   {
+    "text": "Ты вообще видишь, что происходит? *60 рилз за час*",
+    "sec": 2.0,
+    "bg": "gen/my/bg_window.jpg"
+   },
+   {
+    "text": "без монтажёра, *без команды*",
+    "sec": 1.6,
+    "bg": "gen/my/vid08.mp4"
+   },
+   {
+    "text": "один рилз *меньше минуты*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny_green.jpg"
+   },
+   {
+    "text": "агент сам постит *во все соцсети*",
+    "sec": 1.6,
+    "bg": "gen/my/vid14.mp4"
+   },
+   {
+    "text": "бесконечно, *пока ты завтракаешь*",
+    "sec": 1.6,
+    "bg": "gen/my/ph_blonde3.jpg"
+   },
+   {
+    "text": "Хочешь так же? *Всё по шагам в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid10.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1230_ponimaesh2",
+  "music": "fuzz_drifter.mp3",
+  "seed": 82,
+  "scenes": [
+   {
+    "text": "60 рилз за час. *Ты понимаешь, что происходит?*",
+    "sec": 2.0,
+    "bg": "gen/my/vid11.mp4"
+   },
+   {
+    "text": "Это не команда. *Это мой ИИ-агент*",
+    "sec": 1.6,
+    "bg": "gen/my/vid12.mp4"
+   },
+   {
+    "text": "Пишет, монтирует *и сам выкладывает*",
+    "sec": 1.6,
+    "bg": "gen/my/bg_forest_deer.jpg"
+   },
+   {
+    "text": "Instagram, Threads, TikTok, YouTube. *Каждый день*",
+    "sec": 1.6,
+    "bg": "gen/my/vid13.mp4"
+   },
+   {
+    "text": "Пока я *работаю с клиентами*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny_porch_red.jpg"
+   },
+   {
+    "text": "Как завести своего агента, *по шагам в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid14.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1230_e_shok_doch",
+  "style": "elegant",
+  "music": "adventure_uplifting.mp3",
+  "seed": 83,
+  "scenes": [
+   {
+    "text": "Я в шоке: *60 рилз за час*",
+    "sec": 2.0,
+    "bg": "gen/my/ph_blonde4.jpg"
+   },
+   {
+    "text": "а я в это время *с дочкой*",
+    "sec": 1.6,
+    "bg": "gen/my/vid15.mp4"
+   },
+   {
+    "text": "агент пишет *хуки и подписи*",
+    "sec": 1.6,
+    "bg": "gen/my/bg_market.jpg"
+   },
+   {
+    "text": "собирает видео *за минуты*",
+    "sec": 1.6,
+    "bg": "gen/my/vid16.mp4"
+   },
+   {
+    "text": "и сам постит во все соцсети, *бесконечно*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny_street_red.jpg"
+   },
+   {
+    "text": "Как настроить такого агента, *всё в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid18.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1230_vy_ponimaete",
+  "music": "inspirational_strings.mp3",
+  "seed": 84,
+  "scenes": [
+   {
+    "text": "Вы вообще понимаете, что происходит? *60 рилз за час*",
+    "sec": 2.0,
+    "bg": "gen/my/vid19.mp4"
+   },
+   {
+    "text": "Один рилз *около 34 секунд*",
+    "sec": 1.6,
+    "bg": "gen/my/vid20.mp4"
+   },
+   {
+    "text": "Рилз на месяц *за один вечер*",
+    "sec": 1.6,
+    "bg": "gen/my/ph_blonde5.jpg"
+   },
+   {
+    "text": "И сам постит *во все соцсети*",
+    "sec": 1.6,
+    "bg": "gen/my/vid12.mp4"
+   },
+   {
+    "text": "Пока ты *готовишь ужин*",
+    "sec": 1.6,
+    "bg": "gen/my/bg_cabin_night.jpg"
+   },
+   {
+    "text": "Свой агент для соцсетей? *Пошагово в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid22.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1230_e_etot",
+  "style": "elegant",
+  "music": "upbeat_inspiring.mp3",
+  "seed": 85,
+  "scenes": [
+   {
+    "text": "Этот рилз выложил мой ИИ-агент. *60 рилз за час*",
+    "sec": 2.0,
+    "bg": "gen/my/ph_blonde2.jpg"
+   },
+   {
+    "text": "а я в это время *сплю*",
+    "sec": 1.6,
+    "bg": "gen/my/vid23.mp4"
+   },
+   {
+    "text": "он пишет, монтирует *и постит сам*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny1.jpg"
+   },
+   {
+    "text": "Instagram, Threads, TikTok *и YouTube*",
+    "sec": 1.6,
+    "bg": "gen/my/vid01.mp4"
+   },
+   {
+    "text": "один раз настроить, *дальше бесконечно*",
+    "sec": 1.6,
+    "bg": "gen/my/ph_blonde1.jpg"
+   },
+   {
+    "text": "Как подключить такого агента, *пошагово в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid19.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1230_net_vremeni",
+  "music": "california.mp3",
+  "seed": 86,
+  "scenes": [
+   {
+    "text": "Нет времени на соцсети? *60 рилз за час*",
+    "sec": 2.0,
+    "bg": "gen/my/vid03.mp4"
+   },
+   {
+    "text": "Агент делает рилз *из твоих фото*",
+    "sec": 1.6,
+    "bg": "gen/my/vid04.mp4"
+   },
+   {
+    "text": "Пишет хуки *и подписи*",
+    "sec": 1.6,
+    "bg": "gen/my/bg_window.jpg"
+   },
+   {
+    "text": "И сам постит, *пока ты на работе*",
+    "sec": 1.6,
+    "bg": "gen/my/vid05.mp4"
+   },
+   {
+    "text": "Во все соцсети. *Каждый день*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny_green.jpg"
+   },
+   {
+    "text": "Хочешь так же? *Всё по шагам в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid18.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1230_e_strana",
+  "style": "elegant",
+  "music": "fuzz_drifter.mp3",
+  "seed": 87,
+  "scenes": [
+   {
+    "text": "Другая страна, куча дел, а у меня *60 рилз за час*",
+    "sec": 2.0,
+    "bg": "gen/my/ph_blonde3.jpg"
+   },
+   {
+    "text": "контент делает *ИИ-агент*",
+    "sec": 1.6,
+    "bg": "gen/my/vid08.mp4"
+   },
+   {
+    "text": "у меня дела, *а он постит*",
+    "sec": 1.6,
+    "bg": "gen/my/bg_forest_deer.jpg"
+   },
+   {
+    "text": "в Instagram, Threads, TikTok *и YouTube*",
+    "sec": 1.6,
+    "bg": "gen/my/vid22.mp4"
+   },
+   {
+    "text": "бесконечно, *каждый день*",
+    "sec": 1.6,
+    "bg": "gen/my/nadya_ny_porch_red.jpg"
+   },
+   {
+    "text": "Как завести своего агента, *по шагам в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid14.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1230_bez_semok",
+  "music": "adventure_uplifting.mp3",
+  "seed": 88,
+  "scenes": [
+   {
+    "text": "60 рилз за час. *Без монтажёра. Без новых съёмок*",
+    "sec": 2.0,
+    "bg": "gen/my/vid11.mp4"
+   },
+   {
+    "text": "Только мои фото *и ИИ-агент*",
+    "sec": 1.6,
+    "bg": "gen/my/vid12.mp4"
+   },
+   {
+    "text": "Хуки, подписи, видео *он делает сам*",
+    "sec": 1.6,
+    "bg": "gen/my/ph_blonde4.jpg"
+   },
+   {
+    "text": "И сам выкладывает *во все соцсети*",
+    "sec": 1.6,
+    "bg": "gen/my/vid13.mp4"
+   },
+   {
+    "text": "Пока я *сплю*",
+    "sec": 1.6,
+    "bg": "gen/my/bg_market.jpg"
+   },
+   {
+    "text": "Как настроить такого агента, *всё в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid14.mp4",
+    "cta": true
+   }
+  ]
+ },
+ {
+  "name": "AL1230_e_zadachi",
+  "style": "elegant",
+  "music": "inspirational_strings.mp3",
+  "seed": 89,
+  "scenes": [
+   {
+    "text": "60 рилз за час. *И ещё 4 задачи агента*",
+    "sec": 2.0,
+    "bg": "gen/my/nadya_ny_street_red.jpg"
+   },
+   {
+    "text": "первая: *пишет хуки*",
+    "sec": 1.6,
+    "bg": "gen/my/vid15.mp4"
+   },
+   {
+    "text": "вторая: *пишет подписи*",
+    "sec": 1.6,
+    "bg": "gen/my/ph_blonde5.jpg"
+   },
+   {
+    "text": "третья: *раскладывает по дням*",
+    "sec": 1.6,
+    "bg": "gen/my/vid16.mp4"
+   },
+   {
+    "text": "четвёртая: *сам постит во все соцсети*",
+    "sec": 1.6,
+    "bg": "gen/my/bg_cabin_night.jpg"
+   },
+   {
+    "text": "Свой агент для соцсетей? *Пошагово в руководстве*",
+    "sec": 2.3,
+    "bg": "gen/my/vid18.mp4",
+    "cta": true
+   }
+  ]
+ }
+]
