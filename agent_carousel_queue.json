@@ -55,6 +55,20 @@
   "threads_media_id": "18121088396162135"
  },
  {
+  "name": "KA1229_blogger",
+  "images": [
+   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/01.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/02.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/03.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/04.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/05.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/06.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/07.jpg"
+  ],
+  "caption": "Пять задач, которые мой ИИ-агент делает за меня каждый день, даже ночью.\n\nЯ собрала руководство «Твой ИИ агент»: как подключить своего ИИ-агента, который создаёт контент и публикует его в соцсетях. Всё по шагам, со всеми промптами. Оно уже в профиле, первая ссылка, можно забирать 👆",
+  "posted": false
+ },
+ {
   "name": "KA1229_60chas",
   "images": [
    "https://ntavob-boop.github.io/Reels-media/c/KA1229_60chas/01.jpg",
@@ -68,17 +82,16 @@
   "posted": false
  },
  {
-  "name": "KA1229_blogger",
+  "name": "KA1229_vecher",
   "images": [
-   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/01.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/02.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/03.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/04.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/05.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/06.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1229_blogger/07.jpg"
+   "https://ntavob-boop.github.io/Reels-media/c/KA1229_vecher/01.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1229_vecher/02.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1229_vecher/03.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1229_vecher/04.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1229_vecher/05.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1229_vecher/06.jpg"
   ],
-  "caption": "Пять задач, которые мой ИИ-агент делает за меня каждый день, даже ночью.\n\nЯ собрала руководство «Твой ИИ агент»: как подключить своего ИИ-агента, который создаёт контент и публикует его в соцсетях. Всё по шагам, со всеми промптами. Оно уже в профиле, первая ссылка, можно забирать 👆",
+  "caption": "Листай, как я за один вечер делаю месяц контента, а дальше агент постит всё сам.\n\nЯ собрала руководство «Твой ИИ агент»: как подключить своего ИИ-агента, который создаёт контент и публикует его в соцсетях. Всё по шагам, со всеми промптами. Оно уже в профиле, первая ссылка, можно забирать 👆",
   "posted": false
  },
  {
@@ -96,16 +109,16 @@
   "posted": false
  },
  {
-  "name": "KA1229_vecher",
+  "name": "KA1231_smm7",
   "images": [
-   "https://ntavob-boop.github.io/Reels-media/c/KA1229_vecher/01.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1229_vecher/02.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1229_vecher/03.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1229_vecher/04.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1229_vecher/05.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1229_vecher/06.jpg"
+   "https://ntavob-boop.github.io/Reels-media/c/KA1231_smm7/01.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1231_smm7/02.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1231_smm7/03.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1231_smm7/04.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1231_smm7/05.jpg",
+   "https://ntavob-boop.github.io/Reels-media/c/KA1231_smm7/06.jpg"
   ],
-  "caption": "Листай, как я за один вечер делаю месяц контента, а дальше агент постит всё сам.\n\nЯ собрала руководство «Твой ИИ агент»: как подключить своего ИИ-агента, который создаёт контент и публикует его в соцсетях. Всё по шагам, со всеми промптами. Оно уже в профиле, первая ссылка, можно забирать 👆",
+  "caption": "Листай, какие задачи SMM-специалиста можно отдать ИИ-агенту: хуки, рилз, подписи, карусели и постинг по расписанию.\n\nЯ собрала руководство «Твой ИИ агент»: как подключить своего ИИ-агента, который создаёт контент и публикует его в соцсетях. Всё по шагам, со всеми промптами. Оно уже в профиле, первая ссылка, можно забирать 👆",
   "posted": false
  },
  {
@@ -120,19 +133,6 @@
    "https://ntavob-boop.github.io/Reels-media/c/KA1231_vidish/07.jpg"
   ],
   "caption": "Листай, как мой ИИ-агент собирает 60 рилз за час и сам постит их во все соцсети, пока я сплю или с дочкой.\n\nЯ собрала руководство «Твой ИИ агент»: как подключить своего ИИ-агента, который создаёт контент и публикует его в соцсетях. Всё по шагам, со всеми промптами. Оно уже в профиле, первая ссылка, можно забирать 👆",
-  "posted": false
- },
- {
-  "name": "KA1231_smm7",
-  "images": [
-   "https://ntavob-boop.github.io/Reels-media/c/KA1231_smm7/01.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1231_smm7/02.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1231_smm7/03.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1231_smm7/04.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1231_smm7/05.jpg",
-   "https://ntavob-boop.github.io/Reels-media/c/KA1231_smm7/06.jpg"
-  ],
-  "caption": "Листай, какие задачи SMM-специалиста можно отдать ИИ-агенту: хуки, рилз, подписи, карусели и постинг по расписанию.\n\nЯ собрала руководство «Твой ИИ агент»: как подключить своего ИИ-агента, который создаёт контент и публикует его в соцсетях. Всё по шагам, со всеми промптами. Оно уже в профиле, первая ссылка, можно забирать 👆",
   "posted": false
  }
 ]
