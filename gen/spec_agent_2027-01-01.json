@@ -1,27 +1,27 @@
 [
-{"name":"AL0101_shok_prazdnik","music":"adventure_uplifting.mp3","seed":51,"scenes":[
- {"text":"Я в шоке: мой ИИ-агент делает *60 рилз за час*","sec":2.0,"bg":"gen/my/vid22.mp4"},
+{"name":"AL0101_vylozhil_ne_ya","music":"adventure_uplifting.mp3","seed":51,"scenes":[
+ {"text":"Этот рилз выложила не я, *а мой ИИ-агент*","sec":2.0,"bg":"gen/my/vid22.mp4"},
  {"text":"Пока я встречаю Новый год, *он монтирует*","sec":1.5,"bg":"gen/my/nadya_ny1.jpg"},
  {"text":"Хуки и подписи *тоже пишет сам*","sec":1.5,"bg":"gen/my/vid15.mp4"},
  {"text":"И сам постит в Instagram, *Threads, TikTok, YouTube*","sec":1.6,"bg":"gen/my/vid10.mp4"},
  {"text":"Бесконечно, *даже в праздники*","sec":1.5,"bg":"gen/my/ph_blonde1.jpg"},
  {"text":"Как подключить такого агента, *пошагово в руководстве*","sec":2.2,"bg":"gen/my/vid03.mp4","cta":true}]},
-{"name":"AL0101_e_vidish_mama","style":"elegant","music":"inspirational_strings.mp3","seed":52,"scenes":[
- {"text":"Ты вообще видишь, что происходит? *60 рилз за час*","sec":2.0,"bg":"gen/my/vid19.mp4"},
- {"text":"все их собрал *мой ИИ-агент*","sec":1.7,"bg":"gen/my/bg_forest_deer.jpg"},
+{"name":"AL0101_e_splyu","style":"elegant","music":"inspirational_strings.mp3","seed":52,"scenes":[
+ {"text":"я сплю, а мой аккаунт *сам выкладывает рилз*","sec":2.0,"bg":"gen/my/vid19.mp4"},
+ {"text":"их собирает *мой ИИ-агент*","sec":1.7,"bg":"gen/my/bg_forest_deer.jpg"},
  {"text":"я их *не монтировала*","sec":1.5,"bg":"gen/my/vid05.mp4"},
  {"text":"и он сам постит *в 4 соцсети*","sec":1.7,"bg":"gen/my/nadya_ny_porch_red.jpg"},
  {"text":"бесконечно, *пока я с дочкой*","sec":1.6,"bg":"gen/my/vid12.mp4"},
  {"text":"хочешь так же? *Всё по шагам в руководстве*","sec":2.4,"bg":"gen/my/bg_market.jpg","cta":true}]},
-{"name":"AL0101_dekret","music":"california.mp3","seed":53,"scenes":[
- {"text":"Мама в декрете? ИИ-агент делает *60 рилз за час*","sec":2.0,"bg":"gen/my/vid18.mp4"},
- {"text":"Из твоих фото и видео, *за минуты*","sec":1.5,"bg":"gen/my/ph_blonde3.jpg"},
+{"name":"AL0101_4socseti","music":"california.mp3","seed":53,"scenes":[
+ {"text":"Instagram, Threads, TikTok, YouTube. *Всё постит один агент*","sec":2.0,"bg":"gen/my/vid18.mp4"},
+ {"text":"Из моих фото и видео, *за минуты*","sec":1.5,"bg":"gen/my/ph_blonde3.jpg"},
  {"text":"Хуки и подписи *пишет сам*","sec":1.5,"bg":"gen/my/vid04.mp4"},
- {"text":"И сам постит в Instagram, *Threads, TikTok, YouTube*","sec":1.6,"bg":"gen/my/vid09.mp4"},
- {"text":"Пока ты *с ребёнком*","sec":1.5,"bg":"gen/my/bg_window.jpg"},
+ {"text":"Выкладывает *по расписанию*","sec":1.6,"bg":"gen/my/vid09.mp4"},
+ {"text":"Пока я *с ребёнком*","sec":1.5,"bg":"gen/my/bg_window.jpg"},
  {"text":"Как подключить такого агента, *пошагово в руководстве*","sec":2.2,"bg":"gen/my/nadya_ny_green.jpg","cta":true}]},
-{"name":"AL0101_e_bez_montazhera","style":"elegant","music":"fuzz_drifter.mp3","seed":54,"scenes":[
- {"text":"Без монтажёра. Без команды. *60 рилз за час*","sec":2.0,"bg":"gen/my/vid23.mp4"},
+{"name":"AL0101_e_mesyac_vecher","style":"elegant","music":"fuzz_drifter.mp3","seed":54,"scenes":[
+ {"text":"рилз на месяц вперёд *за один вечер*","sec":2.0,"bg":"gen/my/vid23.mp4"},
  {"text":"их собирает *мой ИИ-агент*","sec":1.7,"bg":"gen/my/bg_cabin_night.jpg"},
  {"text":"один рилз *меньше минуты*","sec":1.5,"bg":"gen/my/vid16.mp4"},
  {"text":"и сам постит *в 4 соцсети*","sec":1.7,"bg":"gen/my/ph_blonde5.jpg"},
