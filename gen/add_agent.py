@@ -6,7 +6,7 @@ import json,re,sys,os
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..');os.chdir(R)
 A="Я собрала руководство «Твой ИИ агент»: как подключить своего ИИ-агента, который создаёт контент и публикует его в соцсетях. Всё по шагам, со всеми промптами. Оно уже в профиле, первая ссылка, можно забирать 👆"
 AY=A.replace("Оно уже в профиле, первая ссылка, можно забирать 👆","Оно уже в профиле канала, первая ссылка, можно забирать 👆")
-BAD=re.compile(r'гайд|бонус|подар|окуп|купи|покупай|скидк|деньг|руб|₽|ролик|гарант|уникальн|лучш|—|–',re.I)
+BAD=re.compile(r'гайд|бонус|подар|окуп|купи|покупай|скидк|деньг|руб|₽|ролик|гарант|уникальн|лучш|—|–|\b60 рилз|60 за час',re.I)
 def load(f): return json.load(open(f)) if os.path.exists(f) else []
 def save(f,q): json.dump(q,open(f,'w'),ensure_ascii=False,indent=1)
 QF,QT,QY,QK=(load(f) for f in ('agent_feed_queue.json','agent_trial_queue.json','agent_youtube_queue.json','agent_tiktok_queue.json'))
